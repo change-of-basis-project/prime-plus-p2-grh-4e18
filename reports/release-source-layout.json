@@ -1,0 +1,100 @@
+{
+  "verification": "source files, unique module resolution, import closure and staged plan",
+  "source_modules": 37627,
+  "generated_sources": 37307,
+  "pinned_platform_sources_verified": true,
+  "plans": {
+    "OnePlusTwoGRH.Public.MainResults": {
+      "local_source_modules": 37626,
+      "targets_by_stage": {
+        "finite-tables": 489,
+        "normal": 380,
+        "prefix": 61,
+        "heavy-0": 15,
+        "light-0": 11,
+        "heavy-1": 1,
+        "heavy-2": 1,
+        "heavy-3": 1,
+        "heavy-4": 1,
+        "heavy-5": 1,
+        "heavy-6": 1,
+        "heavy-7": 1,
+        "heavy-8": 1
+      },
+      "first_scheduled_modules_by_stage": {
+        "finite-tables": 4964,
+        "normal": 31967,
+        "prefix": 521,
+        "heavy-0": 15,
+        "light-0": 151,
+        "heavy-1": 1,
+        "heavy-2": 1,
+        "heavy-3": 1,
+        "heavy-4": 1,
+        "heavy-5": 1,
+        "heavy-6": 1,
+        "heavy-7": 1,
+        "heavy-8": 1
+      }
+    },
+    "OnePlusTwoGRH.Release.PrefixFiniteComplete": {
+      "local_source_modules": 5582,
+      "targets_by_stage": {
+        "finite-tables": 489,
+        "normal": 6,
+        "prefix": 61,
+        "heavy-0": 2,
+        "light-0": 1,
+        "heavy-1": 1
+      },
+      "first_scheduled_modules_by_stage": {
+        "finite-tables": 4964,
+        "normal": 91,
+        "prefix": 521,
+        "heavy-0": 2,
+        "light-0": 3,
+        "heavy-1": 1
+      }
+    },
+    "OnePlusTwoGRH.Public.DepReport": {
+      "local_source_modules": 37627,
+      "targets_by_stage": {
+        "finite-tables": 489,
+        "normal": 380,
+        "prefix": 61,
+        "heavy-0": 15,
+        "light-0": 11,
+        "heavy-1": 1,
+        "heavy-2": 1,
+        "heavy-3": 1,
+        "heavy-4": 1,
+        "heavy-5": 1,
+        "heavy-6": 1,
+        "heavy-7": 1,
+        "light-7": 1,
+        "heavy-8": 1
+      },
+      "first_scheduled_modules_by_stage": {
+        "finite-tables": 4964,
+        "normal": 31967,
+        "prefix": 521,
+        "heavy-0": 15,
+        "light-0": 151,
+        "heavy-1": 1,
+        "heavy-2": 1,
+        "heavy-3": 1,
+        "heavy-4": 1,
+        "heavy-5": 1,
+        "heavy-6": 1,
+        "heavy-7": 1,
+        "light-7": 1,
+        "heavy-8": 1
+      }
+    }
+  },
+  "manifest": {
+    "files": 37685,
+    "bytes": 294690935,
+    "sha256": "cdbfb938512f9b486b5c10ff12990b7cf0741b257556cf9ddbcd62f7b5131193"
+  }
+}

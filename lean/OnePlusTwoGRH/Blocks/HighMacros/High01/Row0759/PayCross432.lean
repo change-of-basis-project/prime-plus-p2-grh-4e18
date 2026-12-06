@@ -1,0 +1,46 @@
+import OnePlusTwoGRH.Blocks.HighMacros.High01.Row0759.QuoteCore
+
+namespace OnePlusTwoGRH.Blocks.HighMacros.High01.Row0759
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open OnePlusTwoGRH.Peak
+
+private noncomputable def cutsPayCross432 : List Cut := [⟨cross432, 0, 0, 0⟩,
+  ⟨cross433, 0, 0, 0⟩,
+  ⟨cross434, 0, 0, 0⟩,
+  ⟨cross435, 0, 0, 0⟩,
+  ⟨cross436, 0, 0, 0⟩,
+  ⟨cross437, 0, 0, 0⟩,
+  ⟨cross438, 0, 0, 0⟩,
+  ⟨cross439, 0, 0, 0⟩,
+  ⟨cross440, 0, 0, 0⟩,
+  ⟨cross441, 0, 0, 0⟩,
+  ⟨cross442, 0, 0, 0⟩,
+  ⟨cross443, 0, 0, 0⟩,
+  ⟨cross444, 0, 0, 0⟩,
+  ⟨cross445, 0, 0, 0⟩,
+  ⟨cross446, 0, 0, 0⟩,
+  ⟨cross447, 0, 0, 0⟩,
+  ⟨cross448, 0, 0, 0⟩,
+  ⟨cross449, 0, 0, 0⟩,
+  ⟨cross450, 0, 0, 0⟩,
+  ⟨cross451, 0, 0, 0⟩,
+  ⟨cross452, 0, 0, 0⟩,
+  ⟨cross453, 0, 0, 0⟩,
+  ⟨cross454, 0, 0, 0⟩,
+  ⟨cross455, 0, 0, 0⟩,
+  ⟨cross456, 0, 0, 0⟩,
+  ⟨cross457, 0, 0, 0⟩,
+  ⟨cross458, 0, 0, 0⟩]
+
+noncomputable def spanPayCross432 := cutsPayCross432.map Cut.band
+
+theorem paidPayCross432 : ∀ b ∈ spanPayCross432, b.Paid cell logPrice primes :=
+  slice_paid (by decide +kernel)
+
+end OnePlusTwoGRH.Blocks.HighMacros.High01.Row0759

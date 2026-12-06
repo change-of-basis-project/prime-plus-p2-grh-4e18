@@ -1,0 +1,19 @@
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0555.FeeData
+
+namespace OnePlusTwoGRH.Hybrid.PublishedLow.R0555
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem sumFee016 : intervalFee feeTerm 384 24 = 76695567932945706846270365 := by decide +kernel
+
+theorem sumFee017 : intervalFee feeTerm 408 24 = 70953312092043189908440324 := by decide +kernel
+
+theorem sumFee018 : intervalFee feeTerm 432 24 = 54759854533691062007857890 := by decide +kernel
+
+theorem sumFee019 : intervalFee feeTerm 456 24 = 24239293270875597547821204 := by decide +kernel
+
+end OnePlusTwoGRH.Hybrid.PublishedLow.R0555

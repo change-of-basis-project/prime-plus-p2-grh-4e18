@@ -1,0 +1,24 @@
+prime-tiles: 476/476 files emitted, 476 byte-identical (132177540 bytes), 2.997 s
+first-prime-tile: 1/1 files emitted, 1 byte-identical (279774 bytes), 0.005 s
+direct-prefix: 527/527 files emitted, 527 byte-identical (1270604 bytes), 8.345 s
+prefix-wheel: 71/71 files emitted, 71 byte-identical (1817960 bytes), 5.357 s
+finite-bridge: 2677/2677 files emitted, 2677 byte-identical (9109638 bytes), 31.162 s
+large-wheel: 1758/1758 files emitted, 1758 byte-identical (28483929 bytes), 302.440 s
+budget-catalog: 19/19 files emitted, 19 byte-identical (327909 bytes), 0.215 s
+ordinary-groups: 1374/1374 files emitted, 1374 byte-identical (14072040 bytes), 20.468 s
+ordinary-stock: 144/144 files emitted, 144 byte-identical (178158 bytes), 1.079 s
+log-quotes: 1/1 files emitted, 1 byte-identical (157966 bytes), 0.004 s
+shared-boxes: 20/20 files emitted, 20 byte-identical (16085 bytes), 0.122 s
+registry: 102/102 files emitted, 102 byte-identical (325326 bytes), 0.464 s
+low-switch: 16736/16736 files emitted, 16736 byte-identical (44756282 bytes), 87.295 s
+replacement-switch: 3814/3814 files emitted, 3814 byte-identical (15386369 bytes), 199.790 s
+high-switch: 8720/8720 files emitted, 8720 byte-identical (39758138 bytes), 8.729 s
+high-stock: 867/867 files emitted, 867 byte-identical (1563316 bytes), 5.022 s
+Full command wall seconds 678.9380285
+
+Independent hash comparison against the generated source entries in MANIFEST:
+37307 manifest files / 289681034 bytes, 37307 regenerated, 0 missing, 0 extra, 0 different, 215.852 s
+
+Release source verifier output:
+Verified 37685 source files (294690935 bytes).
+Verified 37307 regenerated files (289681034 bytes), with no missing, extra or different files.

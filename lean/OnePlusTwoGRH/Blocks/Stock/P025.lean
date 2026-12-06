@@ -1,0 +1,33 @@
+import OnePlusTwoGRH.Blocks.Prefix
+import OnePlusTwoGRH.Release.PrefixFirstPrimeTile
+
+namespace OnePlusTwoGRH.Blocks.Stock5
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def entriesP025 : List Endpoint := [
+  ⟨570199,46833,12750814231⟩,
+  ⟨570294,46837,12753095155⟩,
+  ⟨579277,47521,13146213043⟩,
+  ⟨584901,47947,13394166425⟩,
+  ⟨592500,48522,13732596332⟩,
+  ⟨598708,48994,14013688750⟩,
+  ⟨600297,49112,14084429910⟩,
+  ⟨608196,49710,14445752772⟩,
+  ⟨616200,50316,14816736382⟩,
+  ⟨624308,50925,15194435883⟩,
+  ⟨628643,51230,15385494772⟩,
+  ⟨632524,51526,15572164966⟩,
+  ⟨640848,52129,15956051009⟩,
+  ⟨649281,52761,16363752115⟩,
+  ⟨657825,53394,16777430942⟩,
+  ⟨660075,53566,16890775280⟩,
+  ⟨666482,54049,17211135129⟩,
+  ⟨675252,54700,17647909014⟩]
+
+theorem stockP025 : Stock 19 ⟨561451,46183,12382960219⟩ ⟨675252,54700,17647909014⟩ entriesP025 :=
+  stock_of_checks (t := OnePlusTwoGRH.Release.PrefixFirstPrimeTile.tile) (by decide +kernel)
+
+end OnePlusTwoGRH.Blocks.Stock5

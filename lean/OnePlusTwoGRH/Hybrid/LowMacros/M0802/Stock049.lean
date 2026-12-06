@@ -1,0 +1,49 @@
+import OnePlusTwoGRH.Hybrid.LowMacros.M0802.Data049
+import OnePlusTwoGRH.Hybrid.LowMacros.M0802.Policy
+import OnePlusTwoGRH.Hybrid.SingleStock
+
+namespace OnePlusTwoGRH.Hybrid.LowMacros.M0802
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private theorem vbox392 : box392.Valid axes.toFinset :=
+  verified_analytic box392 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox393 : box393.Valid axes.toFinset :=
+  verified_analytic box393 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox394 : box394.Valid axes.toFinset :=
+  verified_analytic box394 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox395 : box395.Valid axes.toFinset :=
+  verified_analytic box395 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox396 : box396.Valid axes.toFinset :=
+  verified_analytic box396 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox397 : box397.Valid axes.toFinset :=
+  verified_analytic box397 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox398 : box398.Valid axes.toFinset :=
+  verified_analytic box398 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+private theorem vbox399 : box399.Valid axes.toFinset :=
+  verified_analytic box399 rfl rfl (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+theorem stock049 (b : ReleaseBox) (hb : b ∈ boxes049) : b.Valid axes.toFinset := by
+  simp only [boxes049,List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact vbox392
+  · exact vbox393
+  · exact vbox394
+  · exact vbox395
+  · exact vbox396
+  · exact vbox397
+  · exact vbox398
+  · exact vbox399
+
+end OnePlusTwoGRH.Hybrid.LowMacros.M0802

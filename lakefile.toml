@@ -1,0 +1,51 @@
+name = "prime-plus-p2-grh-4e18"
+defaultTargets = ["OnePlusTwoGRH.Public.MainResults"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OnePlusTwoGRH"
+srcDir = "lean"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "ThirdParty"
+roots = ["Conjectures.Goldbach"]
+globs = ["Conjectures.Goldbach.+"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "BetaSharp"
+srcDir = "lean"
+allowNonModules = true
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "OnePlusTwoBench"
+srcDir = "lean"
+allowNonModules = true
+
+[[lean_lib]]
+name = "FiniteG3"
+srcDir = "lean"
+allowNonModules = true
+
+[[lean_lib]]
+name = "FiniteG2Bridge"
+srcDir = "lean"
+allowNonModules = true
+
+[[lean_lib]]
+name = "FiniteG2From3"
+srcDir = "lean"
+allowNonModules = true

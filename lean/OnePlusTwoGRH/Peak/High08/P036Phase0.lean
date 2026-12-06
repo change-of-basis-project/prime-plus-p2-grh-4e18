@@ -1,0 +1,16 @@
+import OnePlusTwoGRH.Peak.High08.P036Input
+
+namespace OnePlusTwoGRH.Peak.High08.P036
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open OnePlusTwoGRH.Peak
+
+set_option maxRecDepth 8192 in
+theorem phase0 : phaseValue 0 = some 92749 := by decide +kernel
+
+end OnePlusTwoGRH.Peak.High08.P036

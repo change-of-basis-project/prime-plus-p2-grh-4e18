@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or its checked certificates, please cite the release you used."
+title: "A Kernel-Checked Finite-Range Chen-Type Theorem under GRH"
+type: software
+authors:
+  - name: Change of Basis Project
+license: Apache-2.0
+version: "1.0"
+repository-code: "https://github.com/change-of-basis-project/prime-plus-p2-grh-4e18"

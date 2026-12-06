@@ -1,0 +1,1199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{booktabs,tabularx,array}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\setmathfont{Libertinus Math}
+\pgfplotsset{compat=1.17}
+\urlstyle{tt}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\GRH}{\mathsf{GRH}_{\mathrm{D}}}
+\newcommand{\Rep}{\mathsf{Rep}}
+\newcommand{\Nlow}{2{,}628{,}072{,}000{,}000}
+\newcommand{\Nfinite}{2{,}677{,}530{,}181{,}760}
+\newcommand{\Ntop}{4{,}002{,}000{,}000{,}000{,}000{,}000}
+\input{release-links}
+\newcommand{\decl}[2]{\repo{lean/#1.lean}{\nolinkurl{#2}}}
+\newcommand{\sourcepar}[1]{\par\nobreak\smallskip{\footnotesize\raggedright\noindent #1\par}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{A Kernel-Checked Finite-Range Chen-Type Theorem under GRH}
+\author{Change of Basis Project}
+\date{\small\href{\ReleaseRepository}{\texttt{\ReleaseRepository}}\quad
+  \href{\ReleaseRepository/tree/\ReleaseTag}{\texttt{\ReleaseTag}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We verify in Lean 4 that, under the generalized Riemann hypothesis for
+Dirichlet \(L\)-functions, each even integer \(4\le N<\Ntop\) is a prime
+plus an integer \(m\ge2\) with at most two prime factors counted with
+multiplicity. An unconditional certificate covers every even integer from \(4\) through
+\(\Nfinite\), and a certificate-based weighted sieve covers the
+overlapping range \(\Nlow\le N<\Ntop\). The published unconditional
+verification of binary Goldbach through \(4\cdot10^{18}\) already implies
+the existence statement on that part of the range. Our formal proof
+derives its finite results from checked arithmetic and explicit
+estimates under the stated hypothesis.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Let \(\Omega(m)\) be the number of prime factors of \(m\), counted with
+multiplicity, and let
+\[
+  \Rep(N)\quad\Longleftrightarrow\quad
+  \exists p,m\in\mathbb N,\quad N=p+m,\quad p\text{ prime},\quad
+  m\ge2,\quad \Omega(m)\le2.
+\]
+Write \(\GRH\) for the Dirichlet \(L\)-function hypothesis stated in
+Section~\ref{sec:statement}. Our principal result has the following
+type in mathematical notation.
+
+\begin{theorem}[Finite range under GRH]\label{thm:main}
+Under \(\GRH\), \(\Rep(N)\) holds for all even \(N\) with
+\(4\le N<\Ntop\).
+\end{theorem}
+
+For \(4\le N\le4\cdot10^{18}\), Oliveira e Silva, Herzog and Pardi's
+unconditional verification of binary Goldbach already gives a
+representation with \(m\) prime~\cite{oesph2014}. Our contribution on
+this range is a different proof in Lean. It joins a direct finite
+verification and a uniform weighted sieve. Its finite inputs are
+checked within the proof assistant.
+\sourcepar{\decl{OnePlusTwoGRH/Public/Statements}{OnePlusTwoGRH.Public.FiniteRange}
+\quad
+\decl{OnePlusTwoGRH/Public/MainResults}{OnePlusTwoGRH.Public.finite_range}}
+
+The relevant published explicit thresholds concern infinite tails.
+Bordignon and Starichkova obtain the GRH-dependent conclusion for
+even \(N>\exp(\exp(14))\) in their journal article~\cite{bs2024}.
+Bordignon, Johnston and Starichkova give an unconditional
+explicit theorem. The cutoff in version 6 of their preprint is
+\(N>\exp(\exp(32.7))\) for even \(N\)~\cite{bjs2025}.
+Theorems of this form address a different range from the bounded
+analytic interval proved here. Its lower endpoint is an explicit
+feasible value for the particular checked sieve.
+
+The analytic certificate expands exclusions at the odd primes
+\(H=\{\ell\text{ prime}:3\le\ell<Z\}\) by CRT,
+charges each medium prime separately, and keeps a fixed residue
+wheel on \(N-qrs\) after switching. This calculation uses no
+linear-sieve functions or Buchstab iteration. The full-head
+spectral debit has a factor \(2^{|H|}/\sqrt{N}\) in its uniform
+envelope, multiplied by a log term bounded away from zero
+for a nonempty head. Keeping the debit below one requires
+\(|H|=O(\log N)\) and hence \(\log Z=O(\log\log N)\). The
+triple-support condition \(N<ZY^3\) then forces \(\log Y\) to
+grow at least proportionally to \(\log N\). By the prime
+reciprocal-sum asymptotic the uniform first-charge main term
+\(\tfrac12\sum_{Z\le q<Y}1/(q-1)\), summed over primes, grows
+without bound. This growth exhausts the uniform budget as
+\(N\) increases. The resulting finite-range calculation uses
+Chen's switching idea in the form described below.
+\sourcepar{\decl{OnePlusTwoGRH/SharpSpectral}{OnePlusTwoGRH.OrdinaryParams.sharpError}
+\quad
+\decl{OnePlusTwoGRH/CellParams}{OnePlusTwoGRH.CellData.check}}
+
+Recent manuscripts and projects also address the all-even problem.
+The Our-Proof repository describes a global result under Dirichlet
+GRH. Its listed Lean sections contain a weighted bound on
+\(42.83\le\log N\le43\) and a representation-count bound for
+\(\log N\ge4600\). It uses Python certificates in between and the
+published Goldbach verification below. The Zenodo manuscript
+abstract states the all-even conclusion~\cite{ourproof2026}.
+Li and Shen state their Theorem 3.2 unconditionally, citing an
+announcement of a formalized GRH proof in November 2026~\cite{lishen2026}.
+They claim a prime plus a prime or a product of two distinct primes
+for every even \(N\ge4\). Their low range uses the 2014 Goldbach
+verification. Their proof applies their weighted sieve theorem
+up through \(\log N=476\) and uses Lemmas~2--3 of their earlier
+Our-Proof manuscript for \(\log N>476\).
+Yilin Liu's preprint claims an all-even result under GRH with
+a strict second summand and also uses the published
+verification~\cite{liu2026}. Yi Yu's manuscript states an
+all-even result without hypotheses, invoking the GRH proof
+announced in November 2026. It uses the published verification
+for its low range~\cite{yu2026}. The
+separate \texttt{chen200-lean} project accompanies Yu's earlier
+work on \(\log N\ge200\)~\cite{yu200}.
+Other Lean projects report sufficiently-large-even-integer forms of
+Chen's theorem, and the \texttt{k2} project formalizes a GRH-dependent
+infinite tail beginning at \(4\cdot10^{18}\). Its public tail statement
+permits \(m=1\), and its all-even interface asks for a sum of two primes
+below the cutoff~\cite{subfishchen,lixiangchen,buchstab2026,luosong2026}.
+Hubbard's preprint gives a claimed infinite-tail threshold
+\(\exp(\exp(13.375))\) under GRH~\cite{hubbard2026}.
+\sourcepar{\repo{docs/RELATED_WORK.md}{Related work and the examined versions}}
+
+The proof uses Chen's switching idea~\cite{chen1973}. We drew on
+the \texttt{k2} project (\textit{Buchstab Switching}) for its
+truncated quadratic kernel and rough-prime weighted sums, its
+interval budgets, its Schoenfeld count parameters \(199/5000\)
+and lower log bound \(19\), and its packed-digit lemma interface
+for modular counts~\cite{buchstab2026,luosong2026}. The Lean proofs
+of those steps are independent implementations.
+The finite certificates build on work in the Goldbach Proofs
+community~\cite{goldbachproofs}. HymnOfLight contributed the
+wheel unit-base proof, NanachiKyubey the finite-table framework,
+and SomeoneKong the finite \(1+3\) certificate, segmented sieve
+and refined square cutoff. The square-cutoff argument credits
+Hou Muyang for the weighted-cap criterion.
+The conductor argument follows the two-projection CRT approach
+of the platform's \nolinkurl{Conjectures.Goldbach.BinaryShiftExceptionUnion},
+submitted by \nolinkurl{@zerofancy} in Goldbach Proofs PR~4220.
+That module credits DFQDZZ's CRT work in PR~316.
+The formalization uses Lean~4 and Mathlib~\cite{lean4,mathlib}.
+The release combines three pieces.
+\begin{itemize}
+  \item The unconditional part starts with direct prime-pair
+    certificates and continues with finite wheel certificates for
+    prime-plus-almost-prime representations.
+  \item The conditional part uses an ordinary lower bound from
+    explicit smoothed progression estimates and a switching upper
+    bound from bounded prime-factor boxes. Each of its \(907\)
+    intervals carries a strict positive comparison.
+  \item The Lean registry proves coverage of the full range and
+    connects the certificates to the representation predicate in
+    Theorem~\ref{thm:main}. The reported numerical margins use the
+    same normalization as the comparison theorem.
+\end{itemize}
+\sourcepar{\repo{ThirdParty/ATTRIBUTION.md}{Finite certificate and platform credits}\quad
+\repo{docs/PROOF_OVERVIEW.md}{Proof structure}\quad
+\repo{docs/ledger.csv}{The checked ledger}}
+
+\section{Statement and trust base}\label{sec:statement}
+
+The public hypothesis \(\GRH\) quantifies over every positive
+modulus \(d\), every complex Dirichlet character \(\chi\bmod d\), and
+every \(s\in\mathbb C\). It asserts \(L(s,\chi)\ne0\) when
+\(\Re(s)>1/2\), with the pole of the principal character at \(s=1\)
+excluded. The function is Mathlib's continued Dirichlet \(L\)-function.
+The public representation predicate is literally an existential
+statement with \(N=p+m\), \(p\) prime, \(2\le m\), and
+\(\texttt{ArithmeticFunction.cardFactors}\,m\le2\).
+Lean checks the equivalence with the internal version using the
+factor list of \(N-p\). The bound \(2\le N-p\) implies \(p<N\)
+before converting natural-number subtraction to the sum identity.
+For \(m\ge2\), Lean also checks the equivalence with a prime or a
+product of two primes, allowing the primes to coincide.
+\sourcepar{\decl{OnePlusTwoGRH/Public/Statements}{OnePlusTwoGRH.Public.DirichletGRH}
+\quad
+\decl{OnePlusTwoGRH/Public/Statements}{OnePlusTwoGRH.Public.Represents}\par
+\decl{OnePlusTwoGRH/Public/Audit}{OnePlusTwoGRH.Public.represents_iff_subtraction}
+\quad
+\decl{OnePlusTwoGRH/Public/Audit}{OnePlusTwoGRH.Public.represents_iff_prime_or_semiprime}}
+
+The alternative formulation \(\mathsf{PrimitiveGRH}\) requires every
+zero in the open critical strip of a primitive character's continued
+\(L\)-function to lie on the critical line. The statements of
+\(\mathsf{DirichletGRH}\) and \(\mathsf{PrimitiveGRH}\) follow
+the corresponding formulations in the Apache-2.0
+\texttt{grh-lean} development, which credits Levent Alp\"oge
+for them~\cite{grhlean}. To pass between the two
+formulations, one uses the Euler factors lost on inducing a character.
+For \(\Re(s)>0\) the factors \(1-\chi(p)p^{-s}\) are nonzero,
+since \(\lvert\chi(p)p^{-s}\rvert\le p^{-\Re(s)}<1\).
+On the primitive side, reflection treats the left half of the
+critical strip, and the nonvanishing results on and to the right of
+\(\Re(s)=1\) account for the boundary. The modulus-one character
+has the zeta \(L\)-function. Its instance of right-half-plane
+nonvanishing is equivalent to Mathlib's \texttt{RiemannHypothesis}.
+In particular, the full Dirichlet hypothesis supplies the zeta RH
+estimate used on the switching side.
+\sourcepar{\decl{OnePlusTwoGRH/Public/Audit}{OnePlusTwoGRH.Public.induced_LFunction_zero_iff}\par
+\decl{OnePlusTwoGRH/Public/Audit}{OnePlusTwoGRH.Public.dirichletGRH_iff_primitiveGRH}\par
+\decl{OnePlusTwoGRH/Public/Audit}{OnePlusTwoGRH.Public.principal_mod_one_iff_riemannHypothesis}}
+
+The two companion statements make the proof's unconditional input
+and its interface with an infinite tail explicit.
+
+\begin{theorem}[Unconditional finite verification]\label{thm:finite}
+For every even \(N\) with \(4\le N\le\Nfinite\), \(\Rep(N)\) holds.
+\end{theorem}
+
+\begin{theorem}[Composition with a strict high-range theorem]\label{thm:interface}
+Suppose that \(\GRH\) implies \(\Rep(N)\) for all even
+\(N\ge4\cdot10^{18}\). Then \(\GRH\) implies \(\Rep(N)\) for all even
+\(N\ge4\).
+\end{theorem}
+
+Theorem~\ref{thm:interface} splits at \(4\cdot10^{18}\), inside
+the upper end of Theorem~\ref{thm:main}. The supplied high-range
+statement must use the same strict representation predicate.
+\sourcepar{\decl{OnePlusTwoGRH/Public/MainResults}{OnePlusTwoGRH.Public.unconditional_prefix}
+\quad
+\decl{OnePlusTwoGRH/Public/MainResults}{OnePlusTwoGRH.Public.all_even_of_high}}
+
+The public statements retain their explicit hypotheses. The proof
+uses Lean's kernel, the pinned Mathlib environment, and checked
+declarations from the platform sources. Lean checks the
+certificate files as proof inputs. The final-tree axiom check of
+the six declarations listed in the statement audit reports exactly
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\sourcepar{\repo{reports/VERIFICATION.md}{Verification status}\quad
+\repo{docs/STATEMENT_AUDIT.md}{Statement and dependency audit}}
+
+In the release tree the source import closure of
+\texttt{OnePlusTwoGRH.Public.MainResults} contains 37,626 local
+modules, including 37,621 project modules and five platform
+modules. The separate root for the unconditional finite theorem
+reaches 5,582 local modules.
+These are source counts. The platform files
+come from Goldbach Proofs at revision
+\nolinkurl{e06d8c0c836700282de992d9e02bc9a7bd2a370a}~\cite{goldbachproofs}.
+The recorded contributors of the five files in the order below are
+\nolinkurl{@lokinko}, \nolinkurl{@zsc907}, SaladDay, Yuanhang Chang
+with EggTea as Git co-author, and Severin189. The two Schoenfeld-related
+files credit Andrew V. Sutherland's formalization and draw on
+PrimeNumberTheoremAnd and RHPrimeError. Their preserved notices also
+credit James Sundstrom, Stefan Kebekus and Matteo Cipollina. The
+local principal-character estimate adapts the zeta reflection
+lemma from the Schoenfeld file, which credits RHPrimeError.
+The zero-count file records adaptations from H.~A. Helfgott's
+RSBounds through \texttt{senamakel/schoenfeld-rh} and from
+the MIT-licensed Ternary Goldbach material of Charlie Reams
+and H.~A. Helfgott. Its header credits platform PRs~5097
+and~4914, recorded under Severin189, and gives further copyright
+notices.
+\sourcepar{\repo{reports/release-source-layout.json}{Release source closure}\quad
+\repo{ThirdParty/ATTRIBUTION.md}{Pinned platform sources and contributors}\quad
+\repo{lean/OnePlusTwoGRH/Release/PrincipalFrozen.lean}{Principal estimate adaptation}\quad
+\repo{lake-manifest.json}{Dependency lock}}
+
+The declaration audit counts distinct transitive Lean constants
+and groups them by their defining module. It finds 674,124
+constants for the finite-range theorem, including 67,819 from
+Mathlib and 2,028 from the platform. The composition theorem
+reaches 674,126 with the same platform counts. The unconditional
+prefix reaches 56,113, with zero from the platform. The table
+gives the platform breakdown for the finite-range theorem.
+The source import inventory records 48,751 module names.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L r@{}}
+\toprule
+Platform module suffix & Analytic role & Constants\\
+\midrule
+\texttt{GmDirichletZeroCount} & An explicit Dirichlet zero count (Section~\ref{sec:ordinary}) & 1,195\\
+\texttt{GmSmoothedExplicitFormula} & Smoothed Dirichlet explicit-formula lemmas & 225\\
+\texttt{GmSmoothingKernelMellin} & Triangular kernel estimates imported by the explicit-formula file & 0\\
+\texttt{RhSchoenfeldPsi} & Schoenfeld's zeta-RH estimate for \(\psi\)~\cite{schoenfeld1976} & 576\\
+\texttt{ZetaTruncatedExplicitPsi} & Truncated explicit-formula lemmas for the real zeta prime sum & 32\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\sourcepar{\repo{reports/VERIFICATION.md}{Declaration audit}}
+
+\section{Structure of the proof}\label{sec:proof}
+
+\subsection{Interval cover and unconditional segment}
+
+The unconditional segment is \([4,\Nfinite]\).
+The certified ledger covers
+\[
+ [44{,}217{,}000{,}000,\ \Ntop).
+\]
+Its first 98 rows
+use the unconditional proof. The first row registered with an
+analytic proof is row 98, since indices start at zero. Its interval is
+\([\Nlow,2{,}759{,}475{,}600{,}000)\), so the analytic part overlaps
+the unconditional range. Table~\ref{tab:cover} records the joins.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Proof route & Rows & Count & Union of rows as an integer interval\\
+\midrule
+Finite & \(0\)--\(97\) & 98 &
+ \(\bigl[44{,}217{,}000{,}000,\ \Nlow\bigr)\)\\
+Low sieve & \(98\)--\(614\) & 517 &
+ \(\bigl[\Nlow,\ 10^{16}\bigr)\)\\
+Replacement & \(615\)--\(744\) & 130 &
+ \(\bigl[10^{16},\ 200{,}100{,}000{,}000{,}000{,}000\bigr)\)\\
+High sieve & \(745\)--\(1004\) & 260 &
+ \(\bigl[2\cdot10^{17},\ \Ntop\bigr)\)\\
+\bottomrule
+\end{tabular}
+\caption{The contiguous pieces of the final ledger. The replacement
+and high lists overlap on \([2\cdot10^{17},2.001\cdot10^{17})\).
+The first two parts form a single list of 615 rows in
+\repo{lean/OnePlusTwoGRH/Final/LedgerData.lean}{the endpoint source}.}
+\label{tab:cover}
+\end{table}
+
+The right endpoint of each interval inside a list is the left
+endpoint of the next. The endpoints advance on geometric grids with
+integer rounding and truncation at window ends. In the coverage
+checker a cursor starts at the lower bound. For each row, the checker
+requires that its lower endpoint is at most the cursor and replaces
+the cursor by the larger of its value and the row's upper endpoint.
+After the last row it requires the cursor to reach the specified
+upper bound.
+An induction turns this Boolean condition into interval membership.
+The registry, the Lean structure that assigns a proof to each
+accepted row index, certifies all 1,005 rows. The middle list carries
+the CSV label \emph{replacement}. Coverage concerns every integer
+in the interval. The
+proofs assigned to the rows use the evenness hypothesis.
+\sourcepar{\decl{OnePlusTwoGRH/Final/IntervalChain}{OnePlusTwoGRH.Final.exists_cell_of_reaches}
+\quad
+\decl{OnePlusTwoGRH/Final/Middle}{OnePlusTwoGRH.Final.ledger_covers}\par
+\decl{OnePlusTwoGRH/Final/CompleteRegistry/Root}{OnePlusTwoGRH.Final.CompleteRegistry_coverage_count}}
+
+The direct finite proof covers \([4,1000000001)\). Above an initial
+block it shifts a certified odd-prime bitmap by each selected small
+prime summand and takes their union. If every target bit is set,
+each target in the block has a prime pair. This step checks a
+bitwise equality whose soundness has been proved for arbitrary
+origins and widths.
+
+The next five overlapping windows cover
+\([983993193,44217000001)\). Within each window \(N\bmod30030\)
+selects one of twelve prime progressions \(p=b+30030k\) for which
+\(N-p\) is coprime to \(30030\). The bitmap certifies the
+candidate primes in the chosen progression. In the five windows
+and in the bridge \([44217000001,200000000000]\), the cap
+\(N\le17y^2\) excludes a rough triple with second factor at least
+\(y\). A first charge counts primes \(17\le q<y\) dividing the
+remainder. A square charge counts divisors \(q^2\) with
+\(17\le q<\mathrm{limit}\). The checked condition
+\(17y^2\le\mathrm{limit}^3\) covers the square charge when the two
+smallest factors coincide. Any remainder with at least three
+prime factors incurs a charge of at least two. The bitmap counts in
+residue classes certify that the total charge is strictly less than
+twice the number of candidates, so one candidate has charge below
+two.
+
+For the largest finite interval \([174173970153,\Nfinite]\),
+the wheel proof uses an integer weight in the spirit of Richert's
+logarithmic sieve weights~\cite{richert1969},
+\[
+ w_q=512-\left\lfloor\log_{10^7}\!\left(q^{512}\right)\right\rfloor
+       \quad (17\le q<10^7),
+\]
+and weight zero for larger primes. It charges each admissible
+power \(q^j\) dividing \(m\) with weight \(w_q\). The power is
+admissible when \(1\le j\le4\) and
+\[
+ q^j17^{4-j}<25{,}910{,}617{,}308{,}802{,}087{,}430.
+\]
+If a rough \(m\) has at least three factors, the power cutoff
+covers the occurrences of the three smallest factors with
+positive weight. A charge below 628 would force
+\(m^{512}\ge(10^7)^{909}\), contradicting the checked bound at
+\(m\le2677530181743\). The per-progression total is strictly
+less than 628 times the candidate count and therefore supplies
+a strict \(1+2\) witness. The integer weight and power comparison
+are the criterion checked in Lean for this interval.
+\sourcepar{\decl{OnePlusTwoGRH/Release/PrefixDirect}{OnePlusTwoGRH.Release.Prefix.prime_pair_of_cover}\par
+\decl{OnePlusTwoGRH/Release/PrefixWheelBook/All}{OnePlusTwoGRH.Release.Prefix.WheelBook.wheel_prefix}
+\quad \decl{FiniteG3/Wheel}{FiniteG3.choose_base}\par
+\decl{FiniteG2Bridge/Budget}{FiniteG2Bridge.positiveRow}
+\quad \decl{FiniteG3/Budget}{FiniteG3.weight}\par
+\quad \decl{FiniteG2From3/Richert}{FiniteG2From3.richertCapTwo}
+\quad \decl{FiniteG2From3/Richert}{FiniteG2From3.positiveRowTwo}}
+
+\subsection{The weighted inequality}
+
+The proof treats the small-prime exclusions by the Chinese
+remainder theorem and explicit estimates in arithmetic progressions.
+Its main term is \((N/6)V_N\), where \(V_N\) is the finite
+local product in~\eqref{eq:normalizer}. Medium primes are charged
+one at a time. At full head the main-term first debit is
+\(\tfrac12\sum_{Z\le q<Y,\ q\nmid N}1/(q-1)\), with the sum over
+primes. After switching, the test on \(N-qrs\) keeps a fixed
+residue wheel. Section~\ref{sec:introduction} explains the finite
+scope of this budget.
+\sourcepar{\decl{OnePlusTwoGRH/OrdinaryVM}{OnePlusTwoGRH.expandedPsi_eq_filteredVM}
+\quad
+\decl{OnePlusTwoGRH/Pointwise}{OnePlusTwoGRH.firstCharge}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/ReleaseCount}{OnePlusTwoGRH.Hybrid.paidCount}}
+
+Fix a row \([A,B)\) and an even \(N\) in it. Choose integers \(Z,Y\)
+with \(2\le Z\le Y\) and \(B\le ZY^3\). The candidates are primes
+\(Z\le p<N\), \(p\nmid N\), with \(m=N-p\ge2\) and every prime
+divisor of \(m\) at least \(Z\). The odd primes below \(Z\) are
+the sieve head \(H\). Set \(w(u)=u(1-u)\) on
+\(0<u\le1\) and zero outside this range. Write
+\(a_N(p)=\log p\,w(p/N)\). Define the following weighted sums.
+\begin{align*}
+ S & =\sum_{p\ \mathrm{candidate}} a_N(p),\\
+ D & =\sum_{p\ \mathrm{candidate}} a_N(p)
+       \sum_{\substack{Z\le q<Y\\q\ \mathrm{prime},\ q\mid m}}1,\\
+ E & =\sum_{p\ \mathrm{candidate}} a_N(p)
+       \sum_{\substack{Z\le q<Y,\ q^3<B\\q\ \mathrm{prime},\ q^2\mid m}}1,\\
+ T & =\sum_{\substack{p\ \mathrm{candidate}\\m=qrs,\ q\le r\le s,\ Y\le r}} a_N(p)\,\tau_Y(q),\\
+ G & =\sum_{\substack{p\ \mathrm{candidate}\\\Omega(m)\le2}} a_N(p).
+\end{align*}
+The support of the switching sum is a sorted triple of prime
+factors \(m=qrs\) with \(Y\le r\). Its multiplier is
+\(\tau_Y(q)=1\) for \(q<Y\) and \(2\) for \(Y\le q\).
+
+The pointwise inequality charges each bad candidate at least
+twice. If its two smallest factors are both below \(Y\), those
+factors give two distinct first charges or one first charge and
+one square charge. In the latter case the repeated factor \(q\)
+satisfies \(q^3\le m<B\). If the second factor is at least \(Y\),
+four factors would force \(m\ge ZY^3\). The remaining bad case is a
+triple, and the switch supplies the charge left after the first
+term. Multiplying by \(a_N(p)\ge0\) and summing gives
+\begin{equation}\label{eq:balance}
+   G\ge S-\tfrac12D-\tfrac12E-\tfrac12T .
+\end{equation}
+This is a general theorem for the row parameters. The individual
+row proofs provide the two bounds to be compared.
+\sourcepar{\decl{OnePlusTwoGRH/Pointwise}{OnePlusTwoGRH.pointwise_bound}
+\quad
+\decl{OnePlusTwoGRH/Weighted}{OnePlusTwoGRH.weighted_balance}}
+
+The common unit of weight is
+\begin{equation}\label{eq:normalizer}
+ Q_N=\frac{N}{6}V_N,\qquad
+ V_N=\prod_{\substack{3\le \ell<Z\\\ell\text{ prime},\ \ell\nmid N}}
+         \frac{\ell-2}{\ell-1}.
+\end{equation}
+It is positive, including when some of the head primes divide \(N\).
+Write \(v_\ell=(\ell-2)/(\ell-1)\) and
+\(V_*=\prod_{\ell\in H}v_\ell\), so that \(V_N\ge V_*\).
+The ordinary bound has the form \(S-D/2-E/2\ge LQ_N\).
+The switch gives \(T/2\le UQ_N\).
+The row certificate stores \(L,U\) as rational numbers and checks
+the strict inequality by cross-multiplication with positive
+denominators. Equation~\eqref{eq:balance} now gives
+\(G\ge (L-U)Q_N>0\). Since this is a finite sum, at least one good
+candidate exists. Its defining conditions give \(m\ge2\).
+\sourcepar{\decl{OnePlusTwoGRH/CellParams}{OnePlusTwoGRH.CellData.check}
+\quad \decl{OnePlusTwoGRH/CellCert}{OnePlusTwoGRH.cell_one_plus_two_of_cert}
+\quad \decl{OnePlusTwoGRH/Weighted}{OnePlusTwoGRH.witness_of_pos}}
+
+\subsection{Ordinary lower bound}\label{sec:ordinary}
+
+For a reduced class \(b\bmod d\), its indicator on the units is a
+finite linear combination of Dirichlet characters. We apply this
+expansion to the quadratic smoothing of \(\psi(x;d,b)\), using the
+weight \(w(n/x)\) with \(\Lambda(n)\). The smoothing yields the
+Mellin factor \(\int_0^1 w(t)t^{s-1}\,dt=1/((s+1)(s+2))\).
+Consequently the principal pole contributes \(x/6\). For each
+head prime \(\ell\), one unit class is forbidden if \(\ell\nmid N\), and
+all units remain admissible if \(\ell\mid N\). Multiplying the
+corresponding principal coefficients by the Chinese remainder
+theorem produces \(V_N\) at \(x=N\).
+\sourcepar{\decl{OnePlusTwoGRH/OrdinaryExpansion}{OnePlusTwoGRH.evaluateCoeffs_residue}
+\quad
+\decl{OnePlusTwoGRH/OrdinaryVM}{OnePlusTwoGRH.expandedPsi_eq_filteredVM}\par
+\decl{OnePlusTwoGRH/GeneralOrdinaryData}{OnePlusTwoGRH.OrdinaryParams.head_volume}}
+
+For a primitive nonprincipal character of conductor \(f\),
+the absolute value of the smoothed sum is at most
+\begin{equation}\label{eq:nonprincipal}
+ \sqrt{x}\left(\frac{50}{193}\log f-\frac1{16}\right)
+  +\frac12+(\log f+70)x^{-1/4}.
+\end{equation}
+The corresponding zeta sum differs from \(x/6\) by at most
+\((3/5-115/386)\sqrt{x}+70x^{-1/4}\).
+The nonprincipal proof uses the platform's independently proved
+zero-count bound \(0.35\log(fT)+6.5\) on the absolute
+error from \((T/\pi)\log(fT/(2\pi e))\), with zeros counted
+with multiplicity and \(T\ge2\), together with imported
+smoothed-formula lemmas. Trudgian's paper gives the historical
+context~\cite{trudgian2015}. Bennett, Martin, O'Bryant and
+Rechnitzer identify an incompleteness in its proof~\cite{bmor2021}.
+The coprimality restrictions and conductor reduction remove
+prime-power chains. Each such chain can cost at most
+\((\log x)/4\), using \(0\le w\le1/4\).
+The expansion then bounds the arithmetic progression error by
+combining the character estimates with their absolute coefficients.
+\sourcepar{\decl{BetaSharp}{PrimitiveQuadraticBound.primitive_quad_all_real}
+\quad \decl{OnePlusTwoGRH/Release/PrincipalFrozen}{OnePlusTwoGRH.Release.Independent.principal_zeta_from_grh}\par
+\decl{OnePlusTwoGRH/Release/FrozenExpansion}{OnePlusTwoGRH.Release.Independent.expandedPsi_frozen_all_real}\par
+\repo{ThirdParty/Conjectures/Goldbach/GmDirichletZeroCount.lean}{\nolinkurl{Conjectures.Goldbach.GmDirichletZeroCount}}}
+
+The choice of head prefix affects this error. At an active
+head prime \(\ell\nmid N\) the principal coefficient is
+\(v_\ell=(\ell-2)/(\ell-1)\). The nonprincipal coefficients have
+absolute mass \(v_\ell\) in total. Their conductor increment is
+\(\log\ell\), so the mean head contribution per active coordinate is
+\((\log\ell)/2\). For the charge prime \(q\) in a progression
+modulo \(q^e\), \(e=1,2\), the principal coefficient relative to
+the head is \(1/\varphi(q^e)\). The absolute coefficient moment of
+the conductor introduces at most
+\((e-1/(q-1))\log q\). The checker can account for every head prime
+as active to obtain a uniform bound. The following budget keeps the
+principal and nonprincipal contributions in the same rational sum.
+\sourcepar{\decl{OnePlusTwoGRH/ConductorMoment}{OnePlusTwoGRH.residueCoeffs_moment_prime_power}
+\quad \decl{OnePlusTwoGRH/SharpSpectral}{OnePlusTwoGRH.sharpCoeffError}}
+
+The ordinary calculation uses a window \([A_o,B_o)\) that
+contains \([A,B)\), with the same cutoffs \(Z,Y\). In 384
+analytic rows this window is strictly larger. Its left endpoint
+gives \(R_2=\lfloor\sqrt{A_o}\rfloor\) and
+\(R_4=\lfloor\sqrt{R_2}\rfloor\). Write \(\mathcal{L}(t)\)
+for the certified rational upper bound on \(\log t\), and use
+\(\lambda=\mathcal{L}(B_o)\),
+\(\lambda_C=\mathcal{L}((\prod_{\ell\in H}\ell)Y^2)\). Set
+\[
+ r_0=\frac{70}{R_4},\qquad
+ r_1=\frac12+\frac{70+\lambda_C}{R_4},\qquad
+ c_0=\frac35-\frac{115}{386},\qquad \beta=\frac{50}{193}.
+\]
+For an exact head prefix of size \(k\), write \(\alpha\) for its principal
+coefficient relative to the prefix volume, \(g\) for the upper
+logarithmic conductor moment per unit of absolute mass, and
+\(c\) for the upper number of deleted prime-power chains.
+The exact-prefix formula is
+\begin{align}
+\mathcal{R}(k,\alpha,g,c)
+ &=
+ \frac6{R_2}\left[
+      (c_0+\tfrac1{16})\alpha+2^k\max(0,\beta g-\tfrac1{16})
+ \right] \notag\\
+ &\quad+\frac6{A_o}\left[
+     2^k\bigl(r_1+c\lambda/4\bigr)+\alpha(r_0-r_1)
+ \right]. \label{eq:ordinary-error}
+\end{align}
+The adjustment by \(c_0+1/16\) restores the principal
+square-root error. The \(r_0-r_1\) term similarly restores
+the principal remainder. The error is expressed in units of
+\((N/6)\prod_{\ell\in P,\ \ell\nmid N}v_\ell\), where \(P\) is
+the exact head prefix. The square-root terms enter the first
+bracket. The second bracket holds the constant, \(x^{-1/4}\)
+and prime-power-chain terms. The absolute mass is bounded by
+\(2^k\) relative to the prefix volume, since the \(q^e\)
+coordinate has absolute mass one.
+
+For \(S\) use the full head, \(\alpha=1\),
+\(g_H=\tfrac12\sum_{\ell\in H}\mathcal{L}(\ell)\),
+and \(c=|H|+1\). This covers one chain for each head prime
+and the prime 2. To pass from \(\Lambda\) to candidates, charge
+each deleted term at most \(\lambda/4\). For each prime base at
+most \(\lfloor\sqrt{B_o}\rfloor\), the total over its higher
+powers is at most \(\lambda/4\), since the number of possible
+exponents times \(\log p\) is at most \(\lambda\). The same base
+chains cover prime divisors of \(N\) up through \(\sqrt{B_o}\).
+At most one prime divisor of \(N\) lies above that cutoff.
+The extra \(Z+3\) covers that prime, the primes below \(Z\),
+\(N-1\) and one unit of slack when passing from \(\sqrt N\)
+to \(\lfloor\sqrt{B_o}\rfloor\). The released starting lower
+bound for \(S/Q_N\) is
+\[
+ 1-\mathcal{R}(|H|,1,g_H,|H|+1)
+ -\frac{6\lambda}{4A_o V_*}
+      \bigl(\lfloor\sqrt{B_o}\rfloor+Z+3\bigr).
+\]
+For each ordinary group the certificate provides a table of
+certified designs, called its catalogue. The block chooses
+each progression fee by index, using an exact prefix as the
+fallback. The exact-prefix charge at \(q^e\), \(e=1,2\),
+uses a prefix \(P\subseteq H\) and the bound
+\[
+ \frac{\prod_{\ell\in P}v_\ell}{2V_*}
+    \bigl(\alpha+\mathcal{R}(|P|,\alpha,g,|P|+2)\bigr),
+ \qquad \alpha=\frac{1}{q^{e-1}(q-1)},
+\]
+with \(g=\tfrac12\sum_{\ell\in P}\mathcal{L}(\ell)+
+(e-1/(q-1))\mathcal{L}(q)\). After dividing by \(Q_N\), the
+prefix volume ratio is bounded by \(\prod_{\ell\in P}v_\ell/V_*\),
+since the missing factors cancel on the prefix and each remaining
+active factor is at most one. The charge is zero when \(q\mid N\),
+since candidates with \(p\mid N\) have been removed.
+The two extra chains for a progression are those for \(2\)
+and \(q\).
+A square charge can also use
+\(\frac{3\lambda}{8V_*}(q^{-2}+2/A_o)\) by counting positive
+odd multiples of \(q^2\). The square-charge cutoff in the ordinary
+calculation is \(q^3<B_o\). Since \(B\le B_o\), the ordinary
+bound transfers to the row by monotonicity of the square charge.
+\sourcepar{\decl{OnePlusTwoGRH/SharpSpectral}{OnePlusTwoGRH.OrdinaryParams.sharpError}
+\quad
+\decl{OnePlusTwoGRH/SharpOrdinaryData}{OnePlusTwoGRH.OrdinaryParams.sharpMainLo}\par
+\decl{OnePlusTwoGRH/SharpOrdinaryData}{OnePlusTwoGRH.OrdinaryParams.sharpFee}
+\quad \decl{OnePlusTwoGRH/Release/StandaloneVMKernel}{OnePlusTwoGRH.Release.StandaloneVM.roughMangoldtSum_sub_roughPrimeSum_le}\par
+\decl{OnePlusTwoGRH/GeneralOrdinaryProgression}{OnePlusTwoGRH.generalPrefix_volume_ratio}
+\quad \decl{OnePlusTwoGRH/Blocks/Group}{OnePlusTwoGRH.Blocks.groupBudget_of_paid}}
+
+Each catalogue entry has a design \((k,t,1)\). Keep the first
+\(k\) head exclusions exactly, and on the next \(t-k\) primes
+use \(1-j+\binom{j}{2}\) where \(j\) counts the hits in the
+forbidden residue classes. Ignore the head beyond \(t\).
+The polynomial equals \(1\) for \(j=0\) and
+\((j-1)(j-2)/2\ge0\) for \(j\ge1\), so it majorizes the
+no-hit indicator. Averaging over virtual unit targets for a
+head prime dividing \(N\) costs a factor bounded by \(V_N/V_*\).
+This leaves the same uniform normalization.
+
+To calculate the price, write the polynomial in the basis
+\(1,j,\binom{j}{2}\) with coefficients \((f_0,f_1,f_2)\).
+At a tail prime \(\ell\), its mean branch has coefficients
+\((f_0+\mu f_1,f_1+\mu f_2,f_2)\), with \(\mu=1/(\ell-1)\),
+and the centered branch has \((f_1,f_2,0)\).
+Propagate the principal coefficient \(P_0\), the absolute
+coefficient mass \(M_F\) and the upper log-conductor moment \(J\).
+At the end of the tail the triple is \((f_0,|f_0|,0)\). At a
+tail step, letting subscripts \(m,d\) denote the mean and
+centered branches, it is
+\[
+ (P_{0,m},\ M_{F,m}+v_\ell M_{F,d},\
+   J_m+v_\ell(\mathcal L(\ell)M_{F,d}+J_d)).
+\]
+An exact prefix coordinate maps it to
+\((v_\ell P_0,2v_\ell M_F,v_\ell(\mathcal L(\ell)M_F+2J))\).
+The progression at \(q^e\) changes the principal term to
+\(h_0=P_0/\varphi(q^e)\) and the moment to
+\(J_q=J+M_F(e-1/(q-1))\mathcal L(q)\).
+The resulting half-charge bound in units of \(Q_N\) is
+\begin{align*}
+\frac{1}{2V_*}\bigg\{h_0
+ &+\frac6{R_2}\left[(c_0+\tfrac1{16})h_0+\beta J_q-M_F/16\right]\\
+ &+\frac6{A_o}\left[
+ M_F\bigl(r_1+(t+2)\lambda/4\bigr)+h_0(r_0-r_1)
+ \right]\bigg\}.
+\end{align*}
+Collect the terms of this bound as
+\[
+C_0+C_1\bigl(e-1/(q-1)\bigr)\mathcal L(q)+C_2/\varphi(q^e).
+\]
+The catalogue stores an upper bound for each coefficient. The
+entries used in the worked row are
+\(\lceil10^{25}C_i\rceil/10^{25}\). These coefficient ceilings
+are applied before forming the affine block bound. Each block's
+total is then rounded up separately in units of \(10^{-12}Q_N\).
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/TailPolynomial}{OnePlusTwoGRH.Hybrid.HitPoly.majorant}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/QuadraticValues}{OnePlusTwoGRH.Hybrid.designStats}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/PrefixPolynomial}{OnePlusTwoGRH.Hybrid.prefixStats}\par
+\decl{OnePlusTwoGRH/Hybrid/ProgressionSpectrum}{OnePlusTwoGRH.Hybrid.apStats}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/VirtualCandidate}{OnePlusTwoGRH.Hybrid.charge_of_unit_targets}\par
+\decl{OnePlusTwoGRH/Hybrid/QuadraticValues}{OnePlusTwoGRH.Hybrid.designFee}
+\quad
+\decl{OnePlusTwoGRH/Blocks/Catalog}{OnePlusTwoGRH.Blocks.choose}}
+
+The ordinary certificate chooses certified bounds for blocks of
+charge primes. Convex secants for the rational progression terms
+and log tangents give affine upper envelopes on each block. The
+increasing progression factor \(e-1/(q-1)\) is bounded at the
+rightmost integer of the block.
+The number and sum of primes in the block suffice to sum these
+envelopes. An integer bound represents each block's allowance in
+units of \(10^{-12}\). A block proof certifies both the prime
+statistics and the resulting first and square charges. The final
+ordinary lower bound subtracts the allowances from the full-head
+lower bound for \(S/Q_N\).
+\sourcepar{\decl{OnePlusTwoGRH/SharpOrdinaryMain}{OnePlusTwoGRH.ordinary_S_sharp}
+\quad
+\decl{OnePlusTwoGRH/SharpOrdinaryCharge}{OnePlusTwoGRH.progression_charge_sharp}\par
+\decl{OnePlusTwoGRH/SharpLog}{OnePlusTwoGRH.sharpLog_sound}
+\quad
+\decl{OnePlusTwoGRH/Blocks/Catalog}{OnePlusTwoGRH.Blocks.indexed_sound}}
+
+\subsection{Switching upper bound}
+
+On the switching support write \(m=qrs\) with \(q\le r\le s\) and
+\(r,s\ge Y\). The change of variables sends a charged \(p\) to
+\((q,r,s)\) and tests the difference \(p=N-qrs\). In an upper
+bound one may drop primality of that difference and retain
+some of its congruence conditions. In particular, a wheel axis
+\(\ell<Z\) excludes the class \(qrs\equiv N\bmod\ell\).
+The support is finite. The inequality \(qrs<B\) gives
+\(q\le\lfloor(B-1)/Y^2\rfloor\) and
+\(s\le\lfloor(B-1)/(ZY)\rfloor\). The support certificate uses
+caps at least these large. We also know that \(q<Y\) in any
+row with \(B\le Y^3\).
+\sourcepar{\decl{OnePlusTwoGRH/Wide/TripleSupport}{OnePlusTwoGRH.Wide.T_le_generalTriples}
+\quad
+\decl{OnePlusTwoGRH/Wide/TripleSupport}{OnePlusTwoGRH.Wide.SwitchSupportData.check_sound}}
+
+The last two factors occupy boxes. Some bounds use the product
+of one box's cardinality and an upper bound on survivors in the
+other. They treat diagonal boxes with a separate correction for
+equal factors and order. A wheel peak bounds the number of
+surviving primes in a factor box uniformly over unit residue
+targets. Averaging over the missing unit coordinates handles a
+target divisible by some wheel primes and gives the factor
+\(V_N/V_*\).
+The closer boxes use checked prime bits and residue data. Far
+boxes can use an explicit prime-count bound from Schoenfeld's
+bound under RH for \(\zeta\), as implied by Dirichlet
+GRH~\cite{schoenfeld1976}. The analytic branch of the interval
+count requires a certified lower bound of at least \(19\) for
+the logarithm at the left endpoint. It subtracts two
+\(\psi\) values and compares the resulting \(\Lambda\) sum with
+the number of primes times a lower bound for their logarithms.
+The rounded count also admits the purely geometric cap from the
+number of odd positions.
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/ReleaseCount}{OnePlusTwoGRH.Hybrid.relative_count}
+\quad
+\decl{OnePlusTwoGRH/Wide/Normalize}{OnePlusTwoGRH.Wide.normalized_count}\par
+\decl{OnePlusTwoGRH/Release/PsiQuote}{OnePlusTwoGRH.Release.Independent.prime_count_le_quote}}
+
+To pay a product band \(d_0\le rs\le d_1\), the proof puts
+\(qrs/N\) between \(qd_0/B\) and \(qd_1/A\).
+The quadratic kernel is bounded by its maximum on this interval.
+With \(x=qd_0/B\), the logarithmic factor admits the upper
+bound \(\log B-x-x^2/2-x^3/3\), using the first three terms
+in the positive power series of \(-\log(1-x)\). A rational log
+cap bounds \(\log B\) from above. The polynomial degree is at most five
+after multiplying by the quadratic kernel. Each first-prime price
+also includes the factor \(\tau_Y(q)=1\) for \(q<Y\) and \(\tau_Y(q)=2\)
+for \(q\ge Y\). The position of
+\([qd_0/B,qd_1/A]\) relative to \(1/2\) gives three branches.
+The resulting intervals of first-prime indices
+reduce the sum of prices to verified prime-prefix moments.
+The box support, the residue bounds, and these prices are
+combined by uniform inequalities. A low row can group the box pairs
+and share a stock of previously certified factor intervals and their
+counts. Replacement and high rows can organize their checks into
+pages, one list of partner boxes and diagonal or cross-box prices
+for each smaller-factor interval.
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/ReleaseMoment}{OnePlusTwoGRH.Hybrid.ProductBand.priced_of_moments}
+\quad
+\decl{OnePlusTwoGRH/HighChain/GeneralSwitchRows}{OnePlusTwoGRH.HighChain.generalRowWeight_sound}\par
+\decl{OnePlusTwoGRH/Hybrid/MacroPayment}{OnePlusTwoGRH.Hybrid.switching_of_payment}
+\quad
+\decl{OnePlusTwoGRH/Peak/SwitchPages}{OnePlusTwoGRH.Peak.switching_of_pages}}
+
+The grouped count certificate uses an integer called the mass.
+If a box entry has mass \(M\) and count scale \(d_c\), its
+sorted-pair bound is \(M/(2d_c)\) times \(V_N/V_*\).
+The group mass \(M_i\) bounds the sum of its entry masses.
+A group price \(P_i\) is an upper bound in units of \(10^{-9}\)
+on the sum of kernel times log-price over its first primes, including
+the factor \(\tau_Y(q)\) at each prime. The branch \(\tau_Y(q)=2\) is
+needed when the support permits \(q\ge Y\); this can occur only
+in rows \(100\)--\(104\), \(110\) and \(111\) of this ledger.
+Thus the
+switching price has the normalized bound
+\begin{equation}\label{eq:switch-budget}
+\frac{T}{2Q_N}
+ \le \frac{3}{2d_c\cdot10^9 A V_*}\sum_i M_i P_i .
+\end{equation}
+The \(3=6/2\) is the ratio from \(T/2\) and the factor \(N/6\)
+in \(Q_N\). The factor \(2d_c\) is the separate sorted-pair
+count denominator. The volume \(V_N\) cancels, and using
+\(A\le N\) makes the bound uniform on the row.
+In the paged route an entry instead uses twice a sorted-pair
+coefficient on an integer scale, with \(d_c=1\).
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/ReleaseLedger}{OnePlusTwoGRH.Hybrid.switching_of_relative_bands}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/ReleaseCount}{OnePlusTwoGRH.Hybrid.paidCount}\par
+\decl{OnePlusTwoGRH/HighChain/GeneralTriples}{OnePlusTwoGRH.HighChain.generalFactorWeight}
+\quad
+\decl{OnePlusTwoGRH/Peak/BandLedger}{OnePlusTwoGRH.Peak.doubleCount_eq}
+\quad \decl{OnePlusTwoGRH/CellCert}{OnePlusTwoGRH.SwitchingBoundFor}}
+
+\section{A worked row}\label{sec:worked}
+
+Row 489 covers
+\[
+ [4{,}762{,}907{,}561{,}486{,}228,\
+  4{,}786{,}722{,}099{,}293{,}659).
+\]
+Its ordinary estimate uses the same endpoints, with \(Z=29\)
+and \(Y=343506\). Since \(B<Y^3\), each
+triple requiring switching has \(q<Y\). The two count estimates
+described below hold under \(\GRH\) for an arbitrary even
+\(N\) in this interval. The margin is the smallest in the final
+analytic ledger.
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/Params}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.cell}
+\quad \decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/Complete}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.concludes}}
+
+\subsection{The ordinary debit}
+
+The head is \(3,5,7,11,13,17,19,23\). Its product is
+\(111546435\) and its full density is \(V_*=1785/8192\).
+The integer square and fourth roots of \(A\) are \(69013821\)
+and \(8307\), and the conductor cap is
+\(111546435Y^2=13162074643549491660\).
+The certified ceilings for the logs of \(B\) and of the
+conductor cap are, respectively,
+\[
+  \frac{18052311125213989351}{5\cdot10^{17}},
+  \qquad
+  \frac{4402387123505103441}{10^{17}}.
+\]
+The initial spectral deduction is approximately \(0.000052061684\).
+The combined deduction for the constant \(1/2\), the
+\(x^{-1/4}\) terms and the deleted prime-power chains is
+approximately \(2.63628\cdot10^{-11}\).
+The candidate deletions, including prime powers, cost approximately
+\(0.0000036103802\).
+The leading normalized \(S\) lower bound is therefore about
+\(0.999944327909794\). Each displayed decimal summarizes a
+finite rational formula evaluated using the row's endpoints.
+\sourcepar{\decl{OnePlusTwoGRH/Blocks/ReleaseGroups/G391}{OnePlusTwoGRH.Blocks.ReleaseGroups.G391.params}
+\quad
+\decl{OnePlusTwoGRH/SharpSpectral}{OnePlusTwoGRH.OrdinaryParams.sharpError}\par
+\decl{OnePlusTwoGRH/SharpOrdinaryData}{OnePlusTwoGRH.OrdinaryParams.sharpMainLo}
+\quad
+\repo{docs/WORKED_ROW.md}{Exact main-term debits}}
+
+The coefficients of the first catalogue fees use the following
+certified upper bounds on logarithms. Each displayed integer
+is divided by \(10^{18}\).
+\begin{center}
+\small
+\begin{tabular}{@{}r r@{\qquad}r r@{}}
+\toprule
+Prime & \(10^{18}\mathcal L(\ell)\) & Prime & \(10^{18}\mathcal L(\ell)\)\\
+\midrule
+3 & 1098612288668109692 & 13 & 2564949357461536737\\
+5 & 1609437912434100375 & 17 & 2833213344056216081\\
+7 & 1945910149055313306 & 19 & 2944438979166440461\\
+11 & 2397895272798370545 & 23 & 3135494215929149691\\
+29 & 3367295829986474028 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sourcepar{\repo{lean/OnePlusTwoGRH/Release/FrozenLogTable.lean}{Certified logarithm data}}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Fee & Normalized ticks\\
+\midrule
+First charge & \(792628890927\)\\
+Square charge & \(6695355399\)\\
+\midrule
+All charges & \(799324246326\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact ordinary certificate allowances for row 489
+in units of \(10^{-12}Q_N\). The sum covers the charge primes
+in \([29,343506)\).
+\decl{OnePlusTwoGRH/Blocks/ReleaseGroups/G391}{OnePlusTwoGRH.Blocks.ReleaseGroups.G391.available}.}
+\label{tab:ordinary489}
+\end{table}
+
+Table~\ref{tab:ordinary489} sums the first and square charges over
+203 checked small blocks. For the singleton block \([29,30)\),
+the first fee uses design \((5,8,1)\) and the square fee design
+\((3,8,1)\). The tangent and secant at a single prime are
+evaluated at \(q=29\). After rounding each coefficient at
+scale \(10^{25}\), the exact fees before rounding the block
+total, expressed in ticks, are
+\[
+\frac{125234531422703468132689870222180166200299}
+     {7000000000000000000000000000000},
+\qquad
+\frac{37129900094942250112017788665086205639659}
+     {58000000000000000000000000000000}.
+\]
+The rounded debits are \(17890647347\) and \(640170692\) ticks.
+In all, 141 first fees and 29 square fees use catalogue designs.
+The full-head lower estimate for \(S\) remains in force. The
+final rational comparison
+in the ordinary proof gives
+\[
+ S-D/2-E/2\ \ge\ Q_N\cdot\frac{200620081583}{10^{12}}.
+\]
+\sourcepar{\decl{OnePlusTwoGRH/Blocks/ReleaseGroups/G391}{OnePlusTwoGRH.Blocks.ReleaseGroups.G391.available}
+\quad
+\decl{OnePlusTwoGRH/Blocks/VerifiedGroups/V391}{OnePlusTwoGRH.Blocks.VerifiedGroups.V391.ordinary0489}\par
+\repo{docs/WORKED_ROW.md}{Coefficients and exact rounding for the singleton block}}
+
+\subsection{The switched debit}
+
+The row pays \(q\le40566\) and last factors \(r,s\le481846725\).
+The latter uses the endpoint of the shared table and exceeds the
+minimum integer cap \(480513827\) for this row.
+The switch wheel uses \(3,5,7,11,13,17\), of product \(255255\).
+The shared factor table routes box pairs to 487 priced bands
+according to the sum of their indices. Each band has a count
+allowance and a price covering its product range. The count scale in
+\eqref{eq:switch-budget} is \(d_c=4096\), so an integer mass
+represents \(2\cdot4096\) times the sorted-pair coefficient.
+Prime counts in the far
+boxes can invoke the zeta \(\psi\) bound. The log cap in the
+product price is \(36106519230/10^9\).
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/Params}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.supportOK}
+\quad
+\decl{OnePlusTwoGRH/Hybrid/LowMacros/M0901/Verified}{OnePlusTwoGRH.Hybrid.LowMacros.M0901.verified}}
+
+For instance, the first product band covers the diagonal box
+\(r,s\in[343506,348659)\), with product extrema
+\(d_0=117996372036\), \(d_1=121562400964\) and \(q<348659\).
+Its support contains all 4,243 primes in \([29,40566]\). For such
+a \(q\), put \(x=qd_0/B\), \(y=qd_1/A\), and use the quadratic
+maximum \(K(x,y)\) on the interval between those endpoints.
+The rational price is the sum of
+\[
+ K(x,y)\left(\frac{36106519230}{10^9}-x-\frac{x^2}{2}-\frac{x^3}{3}\right)
+\]
+over the support, where \(\tau_Y(q)=1\) throughout. The branch ranges below, above and across
+\(1/2\) contain 2,213, 1,961 and 69 primes, respectively.
+Their moment sum is bounded by \(24703783626601/10^9\).
+Multiplying the price integer by the band's mass \(204361888\)
+gives \(5048511862675667382688\) in the integer product scale.
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/Prices}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.prices}
+\quad
+\decl{OnePlusTwoGRH/HighChain/GeneralSwitchRows}{OnePlusTwoGRH.HighChain.generalRowWeight_sound}}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Switching certificate item & Integer product units\\
+\midrule
+Total of mass times band price & \(565326102318662506770997536\)\\
+Nonnegative slack in the comparison & \(887353816596480\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact inputs to the switched comparison for row 489.
+Masses are in the \(2\cdot4096\) count scale and prices in
+units of \(10^{-9}\). The comparison allows arbitrary nonnegative
+slack in the same integer product scale. Multiplying the total by
+\(3/(2\cdot4096\cdot10^9 A V_*)\) gives the normalized envelope.
+\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/Receipt}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.receipt}.}
+\label{tab:switch489}
+\end{table}
+
+The arithmetic in Table~\ref{tab:switch489} gives the following
+envelope before the last upward rounding.
+\[
+ \frac{2523777242497990449051759}{12651473210197793125000000}
+ \ \le\ \frac{199484850545}{10^{12}}.
+\]
+The switching theorem turns that comparison into
+\(T/2\le Q_N\cdot199484850545/10^{12}\). The resulting
+inequality for the good weight is
+\[
+ G\ \ge\ Q_N\,\frac{200620081583-199484850545}{10^{12}}
+      = Q_N\cdot 0.001135231038>0.
+\]
+Consequently every even \(N\) in the row has a strict witness.
+All three inequalities apply to the same arbitrary \(N\) with
+the same normalization. In particular, the comparison remains
+valid when \(V_N\) changes with \(N\).
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0489/RowProof}{OnePlusTwoGRH.Hybrid.PublishedLow.R0489.switchingGiven}
+\quad
+\decl{OnePlusTwoGRH/CellCert}{OnePlusTwoGRH.cell_one_plus_two_of_cert}}
+
+For comparison, high row 840 covers
+\[
+ [1{,}161{,}147{,}613{,}184{,}000{,}000,\
+  1{,}169{,}858{,}560{,}000{,}000{,}000).
+\]
+It uses \(Z=53\), \(Y=4256715\), and an ordinary window
+beginning at \(1{,}124{,}864{,}000{,}000{,}000{,}000\).
+The ordinary calculation uses the window endpoints. In the
+switching calculation \(A\) is the lower endpoint of row 840.
+The first and square charges total \(853093806674/10^{12}\).
+The switching certificate pays diagonal and cross boxes through
+pages. The entries combine wheel peaks, larger-box count bounds
+and certified product-band prices. The page scale uses twice the
+sorted-pair coefficient and the same \(10^{-9}\) price unit, so
+its multiplier is \(3/(2\cdot10^9 A V_*)\).
+The checked lower bound is
+\(146428205220/10^{12}\). The upper bound is \(141810108022/10^{12}\),
+leaving \(0.004618097198\). The underlying first box
+contains 22,905 primes and its peak certificate bounds the
+number of survivors by 4,965 uniformly over unit targets.
+\sourcepar{\decl{OnePlusTwoGRH/Blocks/ReleaseGroups/G630}{OnePlusTwoGRH.Blocks.ReleaseGroups.G630.available}
+\quad
+\decl{OnePlusTwoGRH/Blocks/HighMacros/High05/P000}{OnePlusTwoGRH.Blocks.HighMacros.High05.P000.valid}\par
+\decl{OnePlusTwoGRH/Blocks/HighMacros/High05/Row0840/Complete}{OnePlusTwoGRH.Blocks.HighMacros.High05.Row0840.concludes}}
+
+\section{The ledger}\label{sec:ledger}
+
+The source ledger supplies 1,005 half-open intervals. For each
+analytic row the CSV gives the actual conclusion's endpoints,
+the containing ordinary window, the cutoffs, the two checked
+rational bounds, the rational difference, and the declaration
+that establishes the row. These values were extracted from the
+distributed Lean sources and the final registry. The 98 finite rows
+use a finite witness theorem, with blank fields for the sieve
+quantities. The remaining 907 differences are positive. Each
+margin is measured relative to \(Q_N\) in~\eqref{eq:normalizer}.
+\sourcepar{\repo{docs/ledger.csv}{Exact ledger data}\quad
+\repo{docs/LEDGER.md}{Schema and numerical summary}\quad
+\decl{OnePlusTwoGRH/Final/CompleteRegistry/Root}{OnePlusTwoGRH.Final.CompleteRegistry_coverage_count}}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar stacked, width=0.92\linewidth, height=2.65in,
+    bar width=21pt, xtick=data, xmin=0.5, xmax=5.5,
+    xticklabels={{$[0,2)$},{$[2,5)$},{$[5,10)$},{$[10,20)$},{$[20,\infty)$}},
+    ymin=0, ymax=500, ylabel={Number of analytic rows},
+    xlabel={Normalized margin, in units of $10^{-3}$},
+    ymajorgrids=true, axis on top, scaled y ticks=false,
+    legend style={at={(0.5,0.98)},anchor=north,legend columns=3,font=\small},
+]
+\addplot+[fill=black!67,draw=black!85] table[x=bin,y=low] {margin-histogram.dat};
+\addplot+[fill=black!22,draw=black!65] table[x=bin,y=replacement] {margin-histogram.dat};
+\addplot+[fill=blue!45!black!45,draw=blue!50!black] table[x=bin,y=high] {margin-histogram.dat};
+\legend{Low,Replacement,High}
+\end{axis}
+\end{tikzpicture}
+\caption{Counts of released analytic rows in margin bands.
+Each row contributes one observation. The bands have different
+widths, and the last band is unbounded. The plotted counts
+come from exact comparisons of the entries in
+\repo{docs/ledger.csv}{the release CSV}.}
+\label{fig:margins}
+\end{figure}
+
+Figure~\ref{fig:margins} shows the range of margins by class.
+Twenty-nine analytic rows have margin below \(0.002\).
+The nearest-rank median of the 907 normalized margins is
+\(0.004831454024\). Row 489 is the thinnest, and its neighbors
+488 and 487 have margins \(0.001214883898\) and
+\(0.001291567966\). Within the replacement and high lists the
+smallest margins occur at rows 742 and 1002, with values
+\(0.006489706255\) and \(0.002323555060\), respectively.
+\sourcepar{\repo{docs/LEDGER.md}{Exact minima and distribution}}
+
+The first analytic row illustrates why positivity survives at a
+scale of \(2.6\cdot10^{12}\). Row 98 uses \(Z=19\),
+\(Y=14384\) and a head of six odd primes. The full-head
+spectral deduction is below \(0.000369\). After all starting
+deductions, the lower bound for \(S/Q_N\) is about
+\(0.999519072698177\).
+The combined first and square charges are at most
+\(737547070157/10^{12}\), leaving the rounded lower bound
+\(261972002541/10^{12}\). The switched budget is in the grouped
+scale \(d_c=4096\). Its integer sum and added allowance give
+\[
+ \frac{3(425799610593967040318399+586945930915840)}
+      {2\cdot4096\cdot10^9 A(495/2048)}
+ \ \le\ \frac{245484494349}{10^{12}} .
+\]
+The normalized difference is \(0.016487508192\). This small
+head keeps the initial character error modest, and the bounded
+product support makes it possible to pay the switched charge
+explicitly. The analytic lower endpoint \(\Nlow\) is thereby
+certified for this construction. We have no optimality result
+for the choice of this endpoint.
+\sourcepar{\decl{OnePlusTwoGRH/Hybrid/PublishedLow/R0098/Complete}{OnePlusTwoGRH.Hybrid.PublishedLow.R0098.concludes}
+\quad
+\repo{docs/WORKED_ROW.md}{First-row numerical derivation}}
+
+\section{Certificates and checking}
+
+The certificate data appear as Lean literals and finite structures.
+Three examples show how the kernel's numerical checks connect
+to the mathematical claims.
+
+\begin{enumerate}
+ \item A prime bitmap records candidate integers. Proofs of
+  the sieve and the slicing operations identify the prime
+  predicate of the integer represented by each bit. The
+  direct verification uses Boolean operations on these words,
+  and the analytic side can count primes and residues from the
+  same semantic interface. A bitwise result only enters a
+  proof after that identification.
+ \item Ordinary certificates include log bounds, progression
+  coefficients and sums over prime blocks. Each block has a
+  proved implication from the quoted arithmetic bound to an
+  inequality for all \(N\) in the containing ordinary window.
+  A logarithm quote can be checked using a dyadic reduction to
+  the Taylor expansion of \(2\operatorname{arctanh} t\).
+  The positive remainder is bounded by a geometric tail.
+  Once a quote is proved, its rational value can be reused
+  in multiple ordinary records.
+ \item Switching certificates include prime-prefix moments,
+  active product bands, and counts under modular exclusions.
+  Crossing one box boundary can change the active first-prime
+  range. The certificate checks the relevant cut positions and
+  the geometry that covers all eligible triples, with separate
+  bounds on diagonal and cross-box cases. The paid bounds are
+  combined by the generic switching theorem. A final rational
+  check establishes the strict positive comparison.
+\end{enumerate}
+\sourcepar{\decl{OnePlusTwoGRH/Blocks/Tile}{OnePlusTwoGRH.Blocks.tile_checked}
+\quad
+\decl{OnePlusTwoGRH/Release/RationalLog}{OnePlusTwoGRH.Release.log_bounds_of_quote}\par
+\decl{OnePlusTwoGRH/Blocks/CertifiedCatalog}{OnePlusTwoGRH.Blocks.catalog_atoms}
+\quad
+\decl{OnePlusTwoGRH/Wide/BoxCoverageCheck}{OnePlusTwoGRH.Wide.checkBoxChain_sound}\par
+\repo{docs/CERTIFICATES.md}{Certificate formats and their soundness theorems}}
+
+Lean elaborates the finite data and generic proof applications
+into proof terms and checks those terms with the kernel.
+Closed decisions frequently use \texttt{decide +kernel}, which
+checks their reduction in the kernel. Checked lemmas and
+previously verified arithmetic identities also assemble larger
+tables from smaller ones. The proof-level check for native
+evaluation is the transitive axiom report of the final theorem.
+A native-decision proof under the pinned toolchain would add
+a computation-dependent axiom. A static scan of \texttt{lean/}
+and \texttt{ThirdParty/} found zero explicit native-evaluation
+forms. The final-tree axiom audit reports only the three standard
+axioms listed in Section~\ref{sec:statement}.
+\sourcepar{\repo{docs/STATEMENT_AUDIT.md}{Audit method}\quad
+\repo{reports/VERIFICATION.md}{Verification status}}
+
+The release tree contains 37,622 project Lean files totaling
+291,245,688 bytes, together with five pinned platform source files.
+The separate declaration-audit module accounts for the one local
+file outside the public root's source closure. The manifest records
+the exact bytes and classification of the sources and generator
+inputs.
+\sourcepar{\repo{MANIFEST}{Source and input manifest}\quad
+\repo{reports/release-source-layout.json}{Source closure and build plan}\quad
+\repo{docs/CERTIFICATES.md}{Certificate generation and provenance}}
+
+\section{Reproduction and scope}
+
+The proof is set up for Lean 4.36.0 with the Mathlib revision
+pinned in \texttt{lake-manifest.json}. To verify the distributed
+certificates, prepare the dependency cache, check the source
+hashes, and build the public target. The reproduction guide gives
+the staged build command and the checks for the declaration types
+and their axioms. These commands start from the certificate
+data already in the sources. Generating new certificates would
+be a separate computation.
+\sourcepar{\repo{docs/REPRODUCE.md}{Reproduction guide}\quad
+\repo{lean-toolchain}{Toolchain}\quad
+\repo{lake-manifest.json}{Pinned packages}}
+
+\paragraph{Verification status.}
+The final release tree passed the staged cold build on 6 December
+2026 with an empty project build directory and a prepared Mathlib
+cache. It took 5 hours, 13 minutes, and 35 seconds and produced
+37,626 \texttt{.olean} files. The build measured a scope memory
+peak of 229.6 GiB, including page cache. Source verification
+checked the 37,631 build inputs, which are the Lean sources and
+four build and audit scripts. The tag's manifest also covers the
+generators and article sources. The axiom and declaration
+dependency audits passed on the same tree.
+\sourcepar{\repo{reports/VERIFICATION.md}{Final-tree verification status}}
+
+The composition theorem takes an explicit high-range premise for
+even \(N\ge4\cdot10^{18}\) under Dirichlet GRH, with \(m\ge2\).
+The public \texttt{k2} entry point
+\nolinkurl{chen_above_4e18_pure_grh} gives \(0<m\) in that
+range~\cite{buchstab2026,luosong2026}. Supplying it would require a further
+argument for \(m\ge2\). The release proves the finite range and
+the composition theorem with its premise.
+\sourcepar{\decl{OnePlusTwoGRH/Public/MainResults}{OnePlusTwoGRH.Public.all_even_of_high}}
+
+\paragraph{AI use.}
+We made extensive use of large language models to write Lean proofs
+and certificate-generation programs and to draft the article and
+documentation. The authors take responsibility for the statements,
+exposition, attribution and reproduction report.
+
+\bibliographystyle{abbrv}
+{\small\raggedright
+\bibliography{references}
+}
+\end{document}

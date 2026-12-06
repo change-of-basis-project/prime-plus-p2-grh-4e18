@@ -1,0 +1,46 @@
+import OnePlusTwoGRH.Peak.Replacement02.ScalarSpec
+import OnePlusTwoBench.Production.Tiles.T00008
+import OnePlusTwoBench.Production.Tiles.T00009
+import OnePlusTwoBench.Production.Tiles.T00010
+import OnePlusTwoGRH.CellCert
+
+namespace OnePlusTwoGRH.Peak.Replacement02.Finite12
+open OnePlusTwoBench.Production.Tiles
+
+private def tiles096 : List OnePlusTwoBench.Production.Tile := [T00008.tile]
+theorem ok096 : s096.Bound := s096.sieved (first := 8388608) (tiles := tiles096)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles097 : List OnePlusTwoBench.Production.Tile := [T00008.tile]
+theorem ok097 : s097.Bound := s097.sieved (first := 8388608) (tiles := tiles097)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles098 : List OnePlusTwoBench.Production.Tile := [T00008.tile,T00009.tile]
+theorem ok098 : s098.Bound := s098.sieved (first := 8388608) (tiles := tiles098)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles099 : List OnePlusTwoBench.Production.Tile := [T00009.tile]
+theorem ok099 : s099.Bound := s099.sieved (first := 9437184) (tiles := tiles099)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles100 : List OnePlusTwoBench.Production.Tile := [T00009.tile]
+theorem ok100 : s100.Bound := s100.sieved (first := 9437184) (tiles := tiles100)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles101 : List OnePlusTwoBench.Production.Tile := [T00009.tile,T00010.tile]
+theorem ok101 : s101.Bound := s101.sieved (first := 9437184) (tiles := tiles101)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles102 : List OnePlusTwoBench.Production.Tile := [T00010.tile]
+theorem ok102 : s102.Bound := s102.sieved (first := 10485760) (tiles := tiles102)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles103 : List OnePlusTwoBench.Production.Tile := [T00010.tile]
+theorem ok103 : s103.Bound := s103.sieved (first := 10485760) (tiles := tiles103)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+def boxes : List RightBin := [s096,s097,s098,s099,s100,s101,s102,s103]
+theorem valid (grh : GRH) : ∀ r ∈ boxes, r.Bound :=
+  bounds_cons ok096 $ bounds_cons ok097 $ bounds_cons ok098 $ bounds_cons ok099 $ bounds_cons ok100 $ bounds_cons ok101 $ bounds_cons ok102 $ bounds_cons ok103 $ by simp
+
+end OnePlusTwoGRH.Peak.Replacement02.Finite12

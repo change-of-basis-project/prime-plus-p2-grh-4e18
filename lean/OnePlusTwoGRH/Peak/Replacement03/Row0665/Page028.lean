@@ -1,0 +1,32 @@
+import OnePlusTwoGRH.Peak.Replacement03.Row0665.Layout
+
+namespace OnePlusTwoGRH.Peak.Replacement03.Row0665
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open OnePlusTwoGRH.Peak
+
+namespace Page028
+
+set_option maxRecDepth 8192 in
+theorem checked028 : pageOK (OnePlusTwoGRH.Peak.Replacement03.b028,28) := by unfold pageOK; decide +kernel
+
+set_option maxRecDepth 8192 in
+theorem checked029 : pageOK (OnePlusTwoGRH.Peak.Replacement03.b029,29) := by unfold pageOK; decide +kernel
+
+noncomputable def entries : List (Bin × ℕ) := [(OnePlusTwoGRH.Peak.Replacement03.b028,28), (OnePlusTwoGRH.Peak.Replacement03.b029,29)]
+
+theorem valid : ∀ z ∈ entries, pageOK z := by
+  intro z hz
+  simp only [entries, List.mem_cons, List.not_mem_nil, or_false] at hz
+  rcases hz with rfl | rfl
+  · exact checked028
+  · exact checked029
+
+end Page028
+
+end OnePlusTwoGRH.Peak.Replacement03.Row0665

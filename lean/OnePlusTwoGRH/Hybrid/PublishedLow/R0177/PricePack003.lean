@@ -1,0 +1,17 @@
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0177.Data
+
+namespace OnePlusTwoGRH.Hybrid.PublishedLow.R0177
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem runPrice012 (j : ℕ) (left : 288 ≤ j) (right : j < 289) : checkAt j = true := by
+  have ok : (List.range' 288 1).all checkAt = true := by decide +kernel
+  apply List.all_eq_true.mp ok j
+  rw [List.mem_range'_1]
+  omega
+
+end OnePlusTwoGRH.Hybrid.PublishedLow.R0177

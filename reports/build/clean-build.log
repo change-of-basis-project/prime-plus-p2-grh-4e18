@@ -1,0 +1,18 @@
+START 2026-12-05T23:30:43+08:00 jobs=16 finite=12
+Verified 37631 source files (293290739 bytes).
+verify_sources rc=0
+2026-12-05T23:30:51+08:00 jobs=12 finite-tables-0.log
+2026-12-06T00:03:00+08:00 jobs=16 normal-0.log
+2026-12-06T03:36:41+08:00 jobs=6 prefix-0.log
+2026-12-06T04:24:32+08:00 jobs=3 heavy-0-0.log
+2026-12-06T04:28:53+08:00 jobs=16 light-0-0.log
+2026-12-06T04:29:23+08:00 jobs=3 heavy-1-0.log
+2026-12-06T04:29:35+08:00 jobs=3 heavy-2-0.log
+2026-12-06T04:30:01+08:00 jobs=3 heavy-3-0.log
+2026-12-06T04:30:52+08:00 jobs=3 heavy-4-0.log
+2026-12-06T04:32:37+08:00 jobs=3 heavy-5-0.log
+2026-12-06T04:34:58+08:00 jobs=3 heavy-6-0.log
+2026-12-06T04:38:38+08:00 jobs=3 heavy-7-0.log
+2026-12-06T04:44:05+08:00 jobs=3 heavy-8-0.log
+2026-12-06T04:44:19+08:00 jobs=1 axioms.log
+EXIT 0 2026-12-06T04:44:23+08:00

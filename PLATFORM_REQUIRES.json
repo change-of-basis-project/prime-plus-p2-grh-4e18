@@ -1,0 +1,39 @@
+{
+  "revision": "e06d8c0c836700282de992d9e02bc9a7bd2a370a",
+  "modules": {
+    "Conjectures.Goldbach.GmDirichletZeroCount": {
+      "path": "lean/Conjectures/Goldbach/GmDirichletZeroCount.lean",
+      "blob": "e8e5b8891a98e7114d5f42587fbb4ed239bc1e38",
+      "sha256": "9756151bed109329ae94e58a39b9805c7be72a0203a935ceb2bf3c499be7b92c",
+      "dependencies": []
+    },
+    "Conjectures.Goldbach.GmSmoothedExplicitFormula": {
+      "path": "lean/Conjectures/Goldbach/GmSmoothedExplicitFormula.lean",
+      "blob": "c007b9b29938ae57cc3cc5783c28d5adfa9b57eb",
+      "sha256": "e800cfc6d63d6d765f84077e213087c9f0bccc6f6b5fc7f04a89595b4e14afa5",
+      "dependencies": [
+        "Conjectures.Goldbach.GmSmoothingKernelMellin"
+      ]
+    },
+    "Conjectures.Goldbach.GmSmoothingKernelMellin": {
+      "path": "lean/Conjectures/Goldbach/GmSmoothingKernelMellin.lean",
+      "blob": "b788d13f68bd16987e99c015accff6e392dde4da",
+      "sha256": "9af9f58903b8e9d6f098da953fcfa41f1f0547a0eabce6045ccdad740d786833",
+      "dependencies": []
+    },
+    "Conjectures.Goldbach.RhSchoenfeldPsi": {
+      "path": "lean/Conjectures/Goldbach/RhSchoenfeldPsi.lean",
+      "blob": "c65b9bd4bf6851e37963e0b725b3b90c84c49342",
+      "sha256": "38c15e15136891a5b176ff2c76542d646740b7487c552f0c2000cdd0693641db",
+      "dependencies": []
+    },
+    "Conjectures.Goldbach.ZetaTruncatedExplicitPsi": {
+      "path": "lean/Conjectures/Goldbach/ZetaTruncatedExplicitPsi.lean",
+      "blob": "239d29375476149109f300cc3cd2a70660814a0c",
+      "sha256": "392d822c5f1f4d82a0abd5272741f54cc026f085d5f8fa790965b1f09cb0d022",
+      "dependencies": [
+        "Conjectures.Goldbach.RhSchoenfeldPsi"
+      ]
+    }
+  }
+}

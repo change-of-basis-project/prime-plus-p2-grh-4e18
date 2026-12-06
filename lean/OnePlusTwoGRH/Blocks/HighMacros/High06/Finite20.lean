@@ -1,0 +1,64 @@
+import OnePlusTwoBench.Production.Tiles.T00056
+import OnePlusTwoBench.Production.Tiles.T00057
+import OnePlusTwoBench.Production.Tiles.T00058
+import OnePlusTwoBench.Production.Tiles.T00059
+import OnePlusTwoBench.Production.Tiles.T00060
+import OnePlusTwoBench.Production.Tiles.T00061
+import OnePlusTwoBench.Production.Tiles.T00062
+import OnePlusTwoBench.Production.Tiles.T00063
+import OnePlusTwoBench.Production.Tiles.T00064
+import OnePlusTwoBench.Production.Tiles.T00065
+import OnePlusTwoGRH.Blocks.HighMacros.High06.ScalarSpec
+import OnePlusTwoGRH.CellCert
+
+namespace OnePlusTwoGRH.Blocks.HighMacros.High06
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open OnePlusTwoGRH.Peak
+
+namespace Finite20
+
+private def tiles160 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00056.tile, OnePlusTwoBench.Production.Tiles.T00057.tile]
+theorem ok160 : s160.Bound := s160.sieved (first := 58720256) (tiles := tiles160)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles161 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00057.tile, OnePlusTwoBench.Production.Tiles.T00058.tile]
+theorem ok161 : s161.Bound := s161.sieved (first := 59768832) (tiles := tiles161)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles162 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00058.tile, OnePlusTwoBench.Production.Tiles.T00059.tile]
+theorem ok162 : s162.Bound := s162.sieved (first := 60817408) (tiles := tiles162)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles163 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00059.tile, OnePlusTwoBench.Production.Tiles.T00060.tile]
+theorem ok163 : s163.Bound := s163.sieved (first := 61865984) (tiles := tiles163)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles164 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00060.tile, OnePlusTwoBench.Production.Tiles.T00061.tile, OnePlusTwoBench.Production.Tiles.T00062.tile]
+theorem ok164 : s164.Bound := s164.sieved (first := 62914560) (tiles := tiles164)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles165 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00062.tile, OnePlusTwoBench.Production.Tiles.T00063.tile]
+theorem ok165 : s165.Bound := s165.sieved (first := 65011712) (tiles := tiles165)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles166 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00063.tile, OnePlusTwoBench.Production.Tiles.T00064.tile]
+theorem ok166 : s166.Bound := s166.sieved (first := 66060288) (tiles := tiles166)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+private def tiles167 : List OnePlusTwoBench.Production.Tile := [OnePlusTwoBench.Production.Tiles.T00064.tile, OnePlusTwoBench.Production.Tiles.T00065.tile]
+theorem ok167 : s167.Bound := s167.sieved (first := 67108864) (tiles := tiles167)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+def boxes : List RightBin := [s160, s161, s162, s163, s164, s165, s166, s167]
+theorem valid (grh : GRH) : ∀ box ∈ boxes, box.Bound :=
+  bounds_cons ok160 $ bounds_cons ok161 $ bounds_cons ok162 $ bounds_cons ok163 $ bounds_cons ok164 $ bounds_cons ok165 $ bounds_cons ok166 $ bounds_cons ok167 $ by simp
+
+end Finite20
+
+end OnePlusTwoGRH.Blocks.HighMacros.High06

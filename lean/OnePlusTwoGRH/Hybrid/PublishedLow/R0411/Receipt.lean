@@ -1,0 +1,17 @@
+import OnePlusTwoGRH.Hybrid.MacroPayment
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0411.FeeJoin
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0411.Prices
+
+namespace OnePlusTwoGRH.Hybrid.PublishedLow.R0411
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem receipt : MacroPayment macroData cell tariffTicks 870837866397696 :=
+  payment_of_interval macroData cell OnePlusTwoGRH.Hybrid.LowMacros.M0802.bandTable rfl tariffTicks feeTerm rfl
+    432 rfl 870837866397696 279505396600764405959871514 sumFee0_432 (by decide +kernel)
+
+end OnePlusTwoGRH.Hybrid.PublishedLow.R0411

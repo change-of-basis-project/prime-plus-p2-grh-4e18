@@ -1,0 +1,47 @@
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0230.PricePack000
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0230.PricePack001
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0230.PricePack002
+import OnePlusTwoGRH.Hybrid.PublishedLow.R0230.PricePack003
+
+namespace OnePlusTwoGRH.Hybrid.PublishedLow.R0230
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem runPriceJoin0_000 (j : ℕ) (left : 0 ≤ j) (right : j < 192) : checkAt j = true := by
+  by_cases lt24 : j < 24
+  · exact runPrice000 j (by omega) lt24
+  by_cases lt48 : j < 48
+  · exact runPrice001 j (by omega) lt48
+  by_cases lt72 : j < 72
+  · exact runPrice002 j (by omega) lt72
+  by_cases lt96 : j < 96
+  · exact runPrice003 j (by omega) lt96
+  by_cases lt120 : j < 120
+  · exact runPrice004 j (by omega) lt120
+  by_cases lt144 : j < 144
+  · exact runPrice005 j (by omega) lt144
+  by_cases lt168 : j < 168
+  · exact runPrice006 j (by omega) lt168
+  exact runPrice007 j (by omega) right
+
+theorem runPriceJoin0_001 (j : ℕ) (left : 192 ≤ j) (right : j < 308) : checkAt j = true := by
+  by_cases lt216 : j < 216
+  · exact runPrice008 j (by omega) lt216
+  by_cases lt240 : j < 240
+  · exact runPrice009 j (by omega) lt240
+  by_cases lt264 : j < 264
+  · exact runPrice010 j (by omega) lt264
+  by_cases lt288 : j < 288
+  · exact runPrice011 j (by omega) lt288
+  exact runPrice012 j (by omega) right
+
+theorem runPriceJoin1_000 (j : ℕ) (left : 0 ≤ j) (right : j < 308) : checkAt j = true := by
+  by_cases lt192 : j < 192
+  · exact runPriceJoin0_000 j (by omega) lt192
+  exact runPriceJoin0_001 j (by omega) right
+
+end OnePlusTwoGRH.Hybrid.PublishedLow.R0230

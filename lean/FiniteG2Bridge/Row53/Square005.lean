@@ -1,0 +1,19 @@
+import FiniteG2Bridge.Row53.Table
+import FiniteG2Bridge.Budget
+import FiniteG2Bridge.Square.B005
+
+set_option Elab.async false
+set_option maxRecDepth 150000
+set_option maxHeartbeats 0
+
+namespace FiniteG2Bridge.Row53.Square005
+
+private def peaks : List ℕ := [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+private theorem peakValues : peaksFor Table.bits 1048576 2 FiniteG2Bridge.Square.B005.primes = peaks := by
+  decide +kernel
+
+theorem budget : BudgetOn Table.bits 1048576 53 2 4801 5849 121 :=
+  budget_of_peaks (by decide) FiniteG2Bridge.Square.B005.complete (by rw [peakValues] <;> decide)
+
+end FiniteG2Bridge.Row53.Square005

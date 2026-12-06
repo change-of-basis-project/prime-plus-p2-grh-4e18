@@ -1,0 +1,50 @@
+import OnePlusTwoBench.Production.Tiles.T00002
+import OnePlusTwoGRH.Hybrid.LowMacros.M0502.Data022
+import OnePlusTwoGRH.Hybrid.LowMacros.M0502.Policy
+import OnePlusTwoGRH.Hybrid.SingleStock
+
+namespace OnePlusTwoGRH.Hybrid.LowMacros.M0502
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private theorem vbox176 : box176.Valid axes.toFinset :=
+  verified_scalar box176 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox177 : box177.Valid axes.toFinset :=
+  verified_scalar box177 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox178 : box178.Valid axes.toFinset :=
+  verified_scalar box178 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox179 : box179.Valid axes.toFinset :=
+  verified_scalar box179 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox180 : box180.Valid axes.toFinset :=
+  verified_scalar box180 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox181 : box181.Valid axes.toFinset :=
+  verified_scalar box181 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox182 : box182.Valid axes.toFinset :=
+  verified_scalar box182 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+private theorem vbox183 : box183.Valid axes.toFinset :=
+  verified_scalar box183 (first := 2097152) (tiles := [OnePlusTwoBench.Production.Tiles.T00002.tile]) (by decide +kernel) (by decide) (by decide +kernel) rfl rfl rfl
+
+theorem stock022 (b : ReleaseBox) (hb : b ∈ boxes022) : b.Valid axes.toFinset := by
+  simp only [boxes022,List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact vbox176
+  · exact vbox177
+  · exact vbox178
+  · exact vbox179
+  · exact vbox180
+  · exact vbox181
+  · exact vbox182
+  · exact vbox183
+
+end OnePlusTwoGRH.Hybrid.LowMacros.M0502

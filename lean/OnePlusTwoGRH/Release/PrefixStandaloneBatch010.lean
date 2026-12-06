@@ -1,0 +1,28 @@
+import OnePlusTwoGRH.Release.PrefixPairRanges
+import OnePlusTwoGRH.Release.PrefixStandaloneAt200004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt201004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt202004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt203004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt204004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt205004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt206004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt207004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt208004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt209004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt210004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt211004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt212004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt213004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt214004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt215004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt216004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt217004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt218004098
+import OnePlusTwoGRH.Release.PrefixStandaloneAt219004098
+
+namespace OnePlusTwoGRH.Release.Prefix.PrefixStandaloneBatch010
+
+theorem covers : PrimePairsOn 400008198 440008198 :=
+  join_prime_pairs (join_prime_pairs (join_prime_pairs (join_prime_pairs (PrefixStandaloneAt200004098.prime_pairs) (PrefixStandaloneAt201004098.prime_pairs)) (join_prime_pairs (PrefixStandaloneAt202004098.prime_pairs) (join_prime_pairs (PrefixStandaloneAt203004098.prime_pairs) (PrefixStandaloneAt204004098.prime_pairs)))) (join_prime_pairs (join_prime_pairs (PrefixStandaloneAt205004098.prime_pairs) (PrefixStandaloneAt206004098.prime_pairs)) (join_prime_pairs (PrefixStandaloneAt207004098.prime_pairs) (join_prime_pairs (PrefixStandaloneAt208004098.prime_pairs) (PrefixStandaloneAt209004098.prime_pairs))))) (join_prime_pairs (join_prime_pairs (join_prime_pairs (PrefixStandaloneAt210004098.prime_pairs) (PrefixStandaloneAt211004098.prime_pairs)) (join_prime_pairs (PrefixStandaloneAt212004098.prime_pairs) (join_prime_pairs (PrefixStandaloneAt213004098.prime_pairs) (PrefixStandaloneAt214004098.prime_pairs)))) (join_prime_pairs (join_prime_pairs (PrefixStandaloneAt215004098.prime_pairs) (PrefixStandaloneAt216004098.prime_pairs)) (join_prime_pairs (PrefixStandaloneAt217004098.prime_pairs) (join_prime_pairs (PrefixStandaloneAt218004098.prime_pairs) (PrefixStandaloneAt219004098.prime_pairs)))))
+
+end OnePlusTwoGRH.Release.Prefix.PrefixStandaloneBatch010

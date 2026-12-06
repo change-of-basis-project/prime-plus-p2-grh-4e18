@@ -1,0 +1,252 @@
+import OnePlusTwoGRH.Release.CellBridge
+
+namespace OnePlusTwoGRH.Release.Catalog.P014
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+
+def row0770 : RowBudget := ⟨770, ⟨320206443713536156, 330000000000000000, 47, 2212243⟩, ⟨326610572587806879, 330000000000000000, 47, 2212243, 164901437549, 1000000000000, 156580993612, 1000000000000⟩⟩
+
+def row0771 : RowBudget := ⟨771, ⟨330000000000000000, 343200000000000000, 53, 2635123⟩, ⟨330000000000000000, 336600000000000000, 53, 2635123, 146672645006, 1000000000000, 139734058328, 1000000000000⟩⟩
+
+def row0772 : RowBudget := ⟨772, ⟨330000000000000000, 343200000000000000, 53, 2635123⟩, ⟨336600000000000000, 343200000000000000, 53, 2635123, 146672645006, 1000000000000, 140417903032, 1000000000000⟩⟩
+
+def row0773 : RowBudget := ⟨773, ⟨343200000000000000, 356928000000000000, 53, 2635123⟩, ⟨343200000000000000, 350064000000000000, 53, 2635123, 148210762182, 1000000000000, 141248702643, 1000000000000⟩⟩
+
+def row0774 : RowBudget := ⟨774, ⟨343200000000000000, 356928000000000000, 53, 2635123⟩, ⟨350064000000000000, 356928000000000000, 53, 2635123, 148210762182, 1000000000000, 141939085489, 1000000000000⟩⟩
+
+def row0775 : RowBudget := ⟨775, ⟨356928000000000000, 371205120000000000, 53, 2635123⟩, ⟨356928000000000000, 364066560000000000, 53, 2635123, 149740508860, 1000000000000, 142776468448, 1000000000000⟩⟩
+
+def row0776 : RowBudget := ⟨776, ⟨356928000000000000, 371205120000000000, 53, 2635123⟩, ⟨364066560000000000, 371205120000000000, 53, 2635123, 149740508860, 1000000000000, 143471803786, 1000000000000⟩⟩
+
+def row0777 : RowBudget := ⟨777, ⟨371205120000000000, 386053324800000000, 53, 2635123⟩, ⟨371205120000000000, 378629222400000000, 53, 2635123, 151254230719, 1000000000000, 144313506238, 1000000000000⟩⟩
+
+def row0778 : RowBudget := ⟨778, ⟨371205120000000000, 386053324800000000, 53, 2635123⟩, ⟨378629222400000000, 386053324800000000, 53, 2635123, 151254230719, 1000000000000, 145012334118, 1000000000000⟩⟩
+
+def row0779 : RowBudget := ⟨779, ⟨386053324800000000, 401495457792000000, 53, 2635123⟩, ⟨386053324800000000, 393774391296000000, 53, 2635123, 152754542525, 1000000000000, 145860345326, 1000000000000⟩⟩
+
+def row0780 : RowBudget := ⟨780, ⟨386053324800000000, 401495457792000000, 53, 2635123⟩, ⟨393774391296000000, 401495457792000000, 53, 2635123, 152754542525, 1000000000000, 146567404576, 1000000000000⟩⟩
+
+def row0781 : RowBudget := ⟨781, ⟨401495457792000000, 417555276103680000, 53, 2635123⟩, ⟨401495457792000000, 409525366947840000, 53, 2635123, 154246120946, 1000000000000, 147418690617, 1000000000000⟩⟩
+
+def row0782 : RowBudget := ⟨782, ⟨401495457792000000, 417555276103680000, 53, 2635123⟩, ⟨409525366947840000, 417555276103680000, 53, 2635123, 154246120946, 1000000000000, 148120520616, 1000000000000⟩⟩
+
+def row0783 : RowBudget := ⟨783, ⟨417555276103680000, 434257487147827200, 53, 2635123⟩, ⟨417555276103680000, 425906381625753600, 53, 2635123, 155719031828, 1000000000000, 148974414525, 1000000000000⟩⟩
+
+def row0784 : RowBudget := ⟨784, ⟨417555276103680000, 434257487147827200, 53, 2635123⟩, ⟨425906381625753600, 434257487147827200, 53, 2635123, 155719031828, 1000000000000, 149681357239, 1000000000000⟩⟩
+
+def row0785 : RowBudget := ⟨785, ⟨434257487147827200, 451627786633740288, 53, 2635123⟩, ⟨434257487147827200, 442942636890783744, 53, 2635123, 157182406303, 1000000000000, 150541163003, 1000000000000⟩⟩
+
+def row0786 : RowBudget := ⟨786, ⟨434257487147827200, 451627786633740288, 53, 2635123⟩, ⟨442942636890783744, 451627786633740288, 53, 2635123, 157182406303, 1000000000000, 151251831533, 1000000000000⟩⟩
+
+def row0787 : RowBudget := ⟨787, ⟨451627786633740288, 469692898099089899, 53, 2635123⟩, ⟨451627786633740288, 460660342366415093, 53, 2635123, 158634283308, 1000000000000, 152120066083, 1000000000000⟩⟩
+
+def row0788 : RowBudget := ⟨788, ⟨451627786633740288, 469692898099089899, 53, 2635123⟩, ⟨460660342366415093, 469692898099089899, 53, 2635123, 158634283308, 1000000000000, 152838744375, 1000000000000⟩⟩
+
+def row0789 : RowBudget := ⟨789, ⟨469692898099089899, 488480614023053494, 53, 2635123⟩, ⟨469692898099089899, 479086756061071696, 53, 2635123, 160069521882, 1000000000000, 153714069945, 1000000000000⟩⟩
+
+def row0790 : RowBudget := ⟨790, ⟨469692898099089899, 488480614023053494, 53, 2635123⟩, ⟨479086756061071696, 488480614023053494, 53, 2635123, 160069521882, 1000000000000, 154438099736, 1000000000000⟩⟩
+
+def row0791 : RowBudget := ⟨791, ⟨488480614023053494, 500000000000000000, 53, 2635123⟩, ⟨488480614023053494, 498250226303514563, 53, 2635123, 161499794580, 1000000000000, 155316706927, 1000000000000⟩⟩
+
+def row0792 : RowBudget := ⟨792, ⟨488480614023053494, 500000000000000000, 53, 2635123⟩, ⟨498250226303514563, 500000000000000000, 53, 2635123, 161499794580, 1000000000000, 152504834937, 1000000000000⟩⟩
+
+def row0793 : RowBudget := ⟨793, ⟨500000000000000000, 520000000000000000, 53, 3079677⟩, ⟨500000000000000000, 510000000000000000, 53, 3079677, 147372726401, 1000000000000, 141790802970, 1000000000000⟩⟩
+
+def row0794 : RowBudget := ⟨794, ⟨500000000000000000, 520000000000000000, 53, 3079677⟩, ⟨510000000000000000, 520000000000000000, 53, 3079677, 147372726401, 1000000000000, 142488659382, 1000000000000⟩⟩
+
+def row0795 : RowBudget := ⟨795, ⟨520000000000000000, 540800000000000000, 53, 3079677⟩, ⟨520000000000000000, 530400000000000000, 53, 3079677, 148862143928, 1000000000000, 143334578048, 1000000000000⟩⟩
+
+def row0796 : RowBudget := ⟨796, ⟨520000000000000000, 540800000000000000, 53, 3079677⟩, ⟨530400000000000000, 540800000000000000, 53, 3079677, 148862143928, 1000000000000, 144039457077, 1000000000000⟩⟩
+
+def row0797 : RowBudget := ⟨797, ⟨540800000000000000, 562432000000000000, 53, 3079677⟩, ⟨540800000000000000, 551616000000000000, 53, 3079677, 150344492385, 1000000000000, 144893552349, 1000000000000⟩⟩
+
+def row0798 : RowBudget := ⟨798, ⟨540800000000000000, 562432000000000000, 53, 3079677⟩, ⟨551616000000000000, 562432000000000000, 53, 3079677, 150344492385, 1000000000000, 145604173035, 1000000000000⟩⟩
+
+def row0799 : RowBudget := ⟨799, ⟨562432000000000000, 584929280000000000, 53, 3079677⟩, ⟨562432000000000000, 573680640000000000, 53, 3079677, 151809974673, 1000000000000, 146466382137, 1000000000000⟩⟩
+
+def row0800 : RowBudget := ⟨800, ⟨562432000000000000, 584929280000000000, 53, 3079677⟩, ⟨573680640000000000, 584929280000000000, 53, 3079677, 151809974673, 1000000000000, 146662146587, 1000000000000⟩⟩
+
+def row0801 : RowBudget := ⟨801, ⟨584929280000000000, 608326451200000000, 53, 3079677⟩, ⟨584929280000000000, 596627865600000000, 53, 3079677, 153262859174, 1000000000000, 147496188007, 1000000000000⟩⟩
+
+def row0802 : RowBudget := ⟨802, ⟨584929280000000000, 608326451200000000, 53, 3079677⟩, ⟨596627865600000000, 608326451200000000, 53, 3079677, 153262859174, 1000000000000, 148184421332, 1000000000000⟩⟩
+
+def row0803 : RowBudget := ⟨803, ⟨608326451200000000, 632659509248000000, 53, 3079677⟩, ⟨608326451200000000, 620492980224000000, 53, 3079677, 154707237911, 1000000000000, 149023020158, 1000000000000⟩⟩
+
+def row0804 : RowBudget := ⟨804, ⟨608326451200000000, 632659509248000000, 53, 3079677⟩, ⟨620492980224000000, 632659509248000000, 53, 3079677, 154707237911, 1000000000000, 149712852504, 1000000000000⟩⟩
+
+def row0805 : RowBudget := ⟨805, ⟨632659509248000000, 657965889617920000, 53, 3079677⟩, ⟨632659509248000000, 645312699432960000, 53, 3079677, 156134488364, 1000000000000, 150557811826, 1000000000000⟩⟩
+
+def row0806 : RowBudget := ⟨806, ⟨632659509248000000, 657965889617920000, 53, 3079677⟩, ⟨645312699432960000, 657965889617920000, 53, 3079677, 156134488364, 1000000000000, 151247210470, 1000000000000⟩⟩
+
+def row0807 : RowBudget := ⟨807, ⟨657965889617920000, 684284525202636800, 53, 3079677⟩, ⟨657965889617920000, 671125207410278400, 53, 3079677, 157552864378, 1000000000000, 152088533558, 1000000000000⟩⟩
+
+def row0808 : RowBudget := ⟨808, ⟨657965889617920000, 684284525202636800, 53, 3079677⟩, ⟨671125207410278400, 684284525202636800, 53, 3079677, 157552864378, 1000000000000, 152780076350, 1000000000000⟩⟩
+
+def row0809 : RowBudget := ⟨809, ⟨684284525202636800, 711655906210742272, 53, 3079677⟩, ⟨684284525202636800, 697970215706689536, 53, 3079677, 158960389642, 1000000000000, 153628963064, 1000000000000⟩⟩
+
+def row0810 : RowBudget := ⟨810, ⟨684284525202636800, 711655906210742272, 53, 3079677⟩, ⟨697970215706689536, 711655906210742272, 53, 3079677, 158960389642, 1000000000000, 154326992104, 1000000000000⟩⟩
+
+def row0811 : RowBudget := ⟨811, ⟨711655906210742272, 740122142459171962, 53, 3079677⟩, ⟨711655906210742272, 725889024334957117, 53, 3079677, 160352007452, 1000000000000, 155182386484, 1000000000000⟩⟩
+
+def row0812 : RowBudget := ⟨812, ⟨711655906210742272, 740122142459171962, 53, 3079677⟩, ⟨725889024334957117, 740122142459171962, 53, 3079677, 160352007452, 1000000000000, 155884617400, 1000000000000⟩⟩
+
+def row0813 : RowBudget := ⟨813, ⟨740122142459171962, 750000000000000000, 53, 3079677⟩, ⟨740122142459171962, 750000000000000000, 53, 3079677, 161739158331, 1000000000000, 155278788663, 1000000000000⟩⟩
+
+def row0814 : RowBudget := ⟨814, ⟨750000000000000000, 780000000000000000, 53, 3628001⟩, ⟨750000000000000000, 765000000000000000, 53, 3628001, 146758549868, 1000000000000, 142052625817, 1000000000000⟩⟩
+
+def row0815 : RowBudget := ⟨815, ⟨750000000000000000, 780000000000000000, 53, 3628001⟩, ⟨765000000000000000, 780000000000000000, 53, 3628001, 146758549868, 1000000000000, 142737991663, 1000000000000⟩⟩
+
+def row0816 : RowBudget := ⟨816, ⟨780000000000000000, 811200000000000000, 53, 3628001⟩, ⟨780000000000000000, 795600000000000000, 53, 3628001, 148208225878, 1000000000000, 143569615287, 1000000000000⟩⟩
+
+def row0817 : RowBudget := ⟨817, ⟨780000000000000000, 811200000000000000, 53, 3628001⟩, ⟨795600000000000000, 811200000000000000, 53, 3628001, 148208225878, 1000000000000, 144259857690, 1000000000000⟩⟩
+
+def rows : List RowBudget := [row0770, row0771, row0772, row0773, row0774, row0775, row0776, row0777, row0778, row0779, row0780, row0781, row0782, row0783, row0784, row0785, row0786, row0787, row0788, row0789, row0790, row0791, row0792, row0793, row0794, row0795, row0796, row0797, row0798, row0799, row0800, row0801, row0802, row0803, row0804, row0805, row0806, row0807, row0808, row0809, row0810, row0811, row0812, row0813, row0814, row0815, row0816, row0817]
+
+theorem all_checked : rows.all RowBudget.check = true := by decide +kernel
+
+theorem row0770_checked : row0770.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 0) (by decide))
+
+theorem row0771_checked : row0771.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 1) (by decide))
+
+theorem row0772_checked : row0772.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 2) (by decide))
+
+theorem row0773_checked : row0773.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 3) (by decide))
+
+theorem row0774_checked : row0774.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 4) (by decide))
+
+theorem row0775_checked : row0775.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 5) (by decide))
+
+theorem row0776_checked : row0776.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 6) (by decide))
+
+theorem row0777_checked : row0777.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 7) (by decide))
+
+theorem row0778_checked : row0778.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 8) (by decide))
+
+theorem row0779_checked : row0779.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 9) (by decide))
+
+theorem row0780_checked : row0780.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 10) (by decide))
+
+theorem row0781_checked : row0781.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 11) (by decide))
+
+theorem row0782_checked : row0782.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 12) (by decide))
+
+theorem row0783_checked : row0783.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 13) (by decide))
+
+theorem row0784_checked : row0784.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 14) (by decide))
+
+theorem row0785_checked : row0785.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 15) (by decide))
+
+theorem row0786_checked : row0786.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 16) (by decide))
+
+theorem row0787_checked : row0787.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 17) (by decide))
+
+theorem row0788_checked : row0788.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 18) (by decide))
+
+theorem row0789_checked : row0789.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 19) (by decide))
+
+theorem row0790_checked : row0790.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 20) (by decide))
+
+theorem row0791_checked : row0791.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 21) (by decide))
+
+theorem row0792_checked : row0792.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 22) (by decide))
+
+theorem row0793_checked : row0793.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 23) (by decide))
+
+theorem row0794_checked : row0794.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 24) (by decide))
+
+theorem row0795_checked : row0795.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 25) (by decide))
+
+theorem row0796_checked : row0796.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 26) (by decide))
+
+theorem row0797_checked : row0797.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 27) (by decide))
+
+theorem row0798_checked : row0798.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 28) (by decide))
+
+theorem row0799_checked : row0799.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 29) (by decide))
+
+theorem row0800_checked : row0800.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 30) (by decide))
+
+theorem row0801_checked : row0801.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 31) (by decide))
+
+theorem row0802_checked : row0802.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 32) (by decide))
+
+theorem row0803_checked : row0803.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 33) (by decide))
+
+theorem row0804_checked : row0804.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 34) (by decide))
+
+theorem row0805_checked : row0805.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 35) (by decide))
+
+theorem row0806_checked : row0806.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 36) (by decide))
+
+theorem row0807_checked : row0807.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 37) (by decide))
+
+theorem row0808_checked : row0808.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 38) (by decide))
+
+theorem row0809_checked : row0809.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 39) (by decide))
+
+theorem row0810_checked : row0810.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 40) (by decide))
+
+theorem row0811_checked : row0811.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 41) (by decide))
+
+theorem row0812_checked : row0812.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 42) (by decide))
+
+theorem row0813_checked : row0813.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 43) (by decide))
+
+theorem row0814_checked : row0814.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 44) (by decide))
+
+theorem row0815_checked : row0815.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 45) (by decide))
+
+theorem row0816_checked : row0816.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 46) (by decide))
+
+theorem row0817_checked : row0817.check = true :=
+  List.all_eq_true.mp all_checked _ (List.getElem_mem (l := rows) (n := 47) (by decide))
+
+end OnePlusTwoGRH.Release.Catalog.P014

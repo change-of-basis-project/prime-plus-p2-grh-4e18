@@ -1,0 +1,67 @@
+import OnePlusTwoGRH.Blocks.HighMacros.High01.Row0748.QuoteCore
+
+namespace OnePlusTwoGRH.Blocks.HighMacros.High01.Row0748
+
+open Wide
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open OnePlusTwoGRH.Peak
+
+private noncomputable def cutsPayCross240 : List Cut := [⟨cross240, 4, 7, 21⟩,
+  ⟨cross241, 4, 6, 20⟩,
+  ⟨cross242, 4, 6, 20⟩,
+  ⟨cross243, 3, 5, 19⟩,
+  ⟨cross244, 3, 5, 18⟩,
+  ⟨cross245, 2, 4, 18⟩,
+  ⟨cross246, 2, 4, 17⟩,
+  ⟨cross247, 2, 4, 16⟩,
+  ⟨cross248, 2, 4, 16⟩,
+  ⟨cross249, 1, 3, 16⟩,
+  ⟨cross250, 1, 2, 16⟩,
+  ⟨cross251, 1, 2, 16⟩,
+  ⟨cross252, 1, 2, 15⟩,
+  ⟨cross253, 1, 2, 15⟩,
+  ⟨cross254, 0, 2, 13⟩,
+  ⟨cross255, 0, 1, 13⟩,
+  ⟨cross256, 0, 1, 12⟩,
+  ⟨cross257, 0, 1, 11⟩,
+  ⟨cross258, 0, 1, 11⟩,
+  ⟨cross259, 0, 1, 10⟩,
+  ⟨cross260, 0, 0, 10⟩,
+  ⟨cross261, 0, 0, 10⟩,
+  ⟨cross262, 0, 0, 9⟩,
+  ⟨cross263, 0, 0, 9⟩,
+  ⟨cross264, 0, 0, 9⟩,
+  ⟨cross265, 0, 0, 8⟩,
+  ⟨cross266, 0, 0, 8⟩,
+  ⟨cross267, 0, 0, 7⟩,
+  ⟨cross268, 0, 0, 7⟩,
+  ⟨cross269, 0, 0, 7⟩,
+  ⟨cross270, 0, 0, 7⟩,
+  ⟨cross271, 0, 0, 6⟩,
+  ⟨cross272, 0, 0, 5⟩,
+  ⟨cross273, 0, 0, 5⟩,
+  ⟨cross274, 0, 0, 4⟩,
+  ⟨cross275, 0, 0, 4⟩,
+  ⟨cross276, 0, 0, 4⟩,
+  ⟨cross277, 0, 0, 4⟩,
+  ⟨cross278, 0, 0, 3⟩,
+  ⟨cross279, 0, 0, 3⟩,
+  ⟨cross280, 0, 0, 2⟩,
+  ⟨cross281, 0, 0, 2⟩,
+  ⟨cross282, 0, 0, 2⟩,
+  ⟨cross283, 0, 0, 2⟩,
+  ⟨cross284, 0, 0, 1⟩,
+  ⟨cross285, 0, 0, 1⟩,
+  ⟨cross286, 0, 0, 1⟩,
+  ⟨cross287, 0, 0, 1⟩]
+
+noncomputable def spanPayCross240 := cutsPayCross240.map Cut.band
+
+theorem paidPayCross240 : ∀ b ∈ spanPayCross240, b.Paid cell logPrice primes :=
+  slice_paid (by decide +kernel)
+
+end OnePlusTwoGRH.Blocks.HighMacros.High01.Row0748

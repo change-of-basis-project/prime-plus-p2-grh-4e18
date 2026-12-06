@@ -1,0 +1,63 @@
+\documentclass[UTF8,11pt,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\setmathfont{Libertinus Math}
+\input{release-links}
+\title{广义黎曼猜想下有限区间陈氏型定理的内核核验}
+\author{Change of Basis Project}
+\date{\small\href{\ReleaseRepository/tree/\ReleaseTag}{源代码与证书（\texttt{\ReleaseTag}）}}
+
+\begin{document}
+\maketitle
+
+本文在 Lean 4 中核验了如下命题。假设 Dirichlet \(L\) 函数的广义黎曼猜想，
+则每个满足 \(4\le N<4{,}002{,}000{,}000{,}000{,}000{,}000\) 的偶数
+均可写成 \(N=p+m\)，其中 \(p\) 为素数，\(m\ge2\)，且 \(m\) 按重数计
+至多有两个素因子。在 \(4\le N\le4\cdot10^{18}\) 上，
+Oliveira e Silva、Herzog 和 Pardi 于 2014 年发表的无条件二元
+Goldbach 验证已经蕴含这一存在性结论。本文给出另一条形式化证明路线，
+所需的有限计算均由 Lean 内核核查。
+\href{https://sweet.ua.pt/tos/bib/4.12.html}{二元 Goldbach 验证}\quad
+\repo{lean/OnePlusTwoGRH/Public/MainResults.lean}{公开定理入口}
+
+无条件有限验证覆盖至 \(2{,}677{,}530{,}181{,}760\)，依次使用直接素数对位图、
+轮筛窗口和两套上段有限证明。解析段从 \(2{,}628{,}072{,}000{,}000\) 起，
+与无条件段重叠。账本共 1,005 行，行号从 0 起。其中最前的 98 行使用无条件有限定理，
+其余 907 行使用筛法。区间均为半开，覆盖证明对区间中的每一个整数有效，
+逐行表示定理再取其中的偶数。
+\repo{docs/PROOF_OVERVIEW.md}{证明结构}\quad
+\repo{docs/ledger.csv}{逐行账本}
+
+每个解析行有两个截断参数 \(Z\le Y\)。计数先用中国剩余定理处理 \(Z\) 以下的奇素数，
+再从二次加权的主项中扣除显式 GRH 误差、素数幂链的贡献及 \([Z,Y)\) 内素数的整除与平方整除收费，
+得到普通侧下界。切换侧采用陈景润的切换思想，将三个素因子放入有界区间，
+以经核查的素数个数、余类筛后的个数上界和
+素数矩给出上界，较远区间的计数可用由 Dirichlet GRH 推出的 RH 下的 Schoenfeld 估计。
+普通侧下界与切换侧上界
+统一以 \(Q_N=(N/6)V_N\) 为单位，\(V_N\) 为相应的局部筛积。
+最薄的第 489 行净余量为 \(0.001135231038\)，首个解析行第 98 行为
+\(0.016487508192\)。正余量推出好候选的有限加权和严格为正，因而提取到
+所要求的表示。筛法下端是该构造已核实可行的起点，目前没有最优性结论。
+\repo{docs/WORKED_ROW.md}{账本行完整走读}
+
+另有一条接口定理。若在 Dirichlet GRH 下，每个偶数 \(N\ge4\cdot10^{18}\)
+都存在满足 \(m\ge2\) 的同类表示，则在同一假设下每个偶数 \(N\ge4\) 都有该表示。
+严格高段结论是待另证的前提，本发布的主张限于前述有限区间。
+公开的 \texttt{k2} 高段入口给出 \(0<m\)，应用此接口还需推出 \(m\ge2\)。
+解析输入包括 Goldbach Proofs 的五个固定模块，有限验证建立在该社区成员的工作之上。
+最终发布树的冷构建、公理审计和声明依赖审计已通过。
+项目大量使用大语言模型编写 Lean 证明、证书生成程序及论文和文档草稿。
+作者对陈述、解释、归属及复现报告负责。
+\par\noindent
+\repo{ThirdParty/ATTRIBUTION.md}{来源与致谢}\quad
+\repo{reports/VERIFICATION.md}{验证状态}\quad
+\repo{docs/REPRODUCE.md}{复现说明}
+
+\end{document}

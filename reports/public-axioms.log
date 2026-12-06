@@ -1,0 +1,17 @@
+OnePlusTwoGRH.Public.finite_range : OnePlusTwoGRH.Public.FiniteRange
+'OnePlusTwoGRH.Public.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+OnePlusTwoGRH.Public.all_even_of_high : OnePlusTwoGRH.Public.AllEvenOfHigh
+'OnePlusTwoGRH.Public.all_even_of_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+OnePlusTwoGRH.Public.unconditional_prefix : OnePlusTwoGRH.Public.UnconditionalPrefix
+'OnePlusTwoGRH.Public.unconditional_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+OnePlusTwoGRH.Release.Prefix.standalone_finite_goldbach_two : OnePlusTwoGRH.Publication.FinitePremise
+'OnePlusTwoGRH.Release.Prefix.standalone_finite_goldbach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OnePlusTwoGRH.Public.dirichletGRH_iff_primitiveGRH : OnePlusTwoGRH.Public.DirichletGRH ↔
+  OnePlusTwoGRH.Public.PrimitiveGRH
+'OnePlusTwoGRH.Public.dirichletGRH_iff_primitiveGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+OnePlusTwoGRH.Public.principal_mod_one_iff_riemannHypothesis : (∀ (s : ℂ),
+    1 / 2 < s.re → 1 ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction 1 s ≠ 0) ↔
+  RiemannHypothesis
+'OnePlusTwoGRH.Public.principal_mod_one_iff_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
